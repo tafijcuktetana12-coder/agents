@@ -498,4 +498,10 @@ function ping(q){try{var u=0,tg=window.Telegram&&Telegram.WebApp;if(tg&&tg.initD
 ping('&e=open');
 document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
 if(h.indexOf('content_tatiana_bot')<0)return;var m=h.match(/start=([a-z0-9_]+)/i);ping('&e=buy&k='+(m?m[1]:'ask'));},true);})();</script>
+<script>/* 29.11: реклама «Чорна п'ятниця»: людина з реклами (utm_campaign=bf…) → кнопки агента з хвостом __bf, агент рахує покупки з реклами */
+(function(){try{var ad=/utm_campaign=bf/.test(location.search);try{if(ad)localStorage.setItem('adsrc','bf');else ad=localStorage.getItem('adsrc')==='bf';}catch(e){}
+if(!ad)return;var R=/^(https:\/\/t\.me\/content_tatiana_bot\?start=)([A-Za-z0-9_\-]+)$/;
+function fix(a){var h=a.getAttribute('href')||'',m=h.match(R);if(m&&m[2].indexOf('__bf')<0&&m[2].length<=60)a.setAttribute('href',m[1]+m[2]+'__bf');}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a');if(a)fix(a);},true);
+Array.prototype.forEach.call(document.querySelectorAll('a'),fix);}catch(e){}})();</script>
 </body></html>
