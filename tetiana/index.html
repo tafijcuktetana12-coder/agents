@@ -480,7 +480,7 @@ function openSel(i){var m=MINIS[i],b=document.getElementById('sel');
 function closeSel(){document.getElementById('sel').hidden=true}
 document.addEventListener('click',function(e){var s=document.getElementById('sel');if(e.target===s.firstElementChild)closeSel();var mn=document.getElementById('menu');if(e.target===mn.firstElementChild)closeMenu()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeSel();closeMenu()}});
-(function(){var end=Date.parse('2026-11-30T23:00:00+02:00');function p(n){return String(n).padStart(2,'0')}
+(function(){var end=Date.parse('2026-12-01T23:00:00+02:00');function p(n){return String(n).padStart(2,'0')}
 function t(){var l=Math.max(0,end-Date.now());document.getElementById('cd_d').textContent=p(Math.floor(l/864e5));document.getElementById('cd_h').textContent=p(Math.floor(l/36e5)%24);document.getElementById('cd_m').textContent=p(Math.floor(l/6e4)%60);document.getElementById('cd_s').textContent=p(Math.floor(l/1e3)%60)}
 t();setInterval(t,1000)})();
 
