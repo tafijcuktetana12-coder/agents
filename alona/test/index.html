@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тест: що потрібно вашій шкірі? · Альона Пушкар</title>
+<meta property="og:title" content="Що зараз найбільше потрібно вашій шкірі?">
+<meta property="og:description" content="7 питань від косметолога Альони Пушкар. Дізнайтесь, з якої процедури почати.">
+<meta property="og:image" content="a1.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--p:#E0136E;--p2:#B00B57;--bg:#fff5f9;--ink:#2a1420}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;
+ padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:560px;margin:0 auto}
+.hero{margin-top:16px;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#ff4fa0,var(--p) 45%,var(--p2));color:#fff;position:relative}
+.hero img{width:100%;height:340px;object-fit:cover;object-position:center 20%;display:block}
+.hero .t{padding:24px 24px 28px}
+.tag{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.9;font-weight:600}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:32px;line-height:1.12;margin:10px 0 12px}
+h1 i,h2 i{font-weight:400}
+.hero p{font-size:16px;line-height:1.5;opacity:.95}
+.btn{display:block;width:100%;border:0;border-radius:40px;padding:17px 20px;font:600 17px Inter,sans-serif;cursor:pointer;text-align:center;text-decoration:none;margin-top:14px}
+.b1{background:#fff;color:var(--p2)}
+.b2{background:var(--p);color:#fff}
+.b3{background:#fff;color:var(--p2);border:2px solid var(--p)}
+.card{background:#fff;border-radius:24px;padding:24px 20px;margin-top:16px;box-shadow:0 8px 30px rgba(176,11,87,.12)}
+.bar{height:6px;background:#fbd3e5;border-radius:6px;overflow:hidden;margin-bottom:18px}
+.bar div{height:100%;background:var(--p);transition:width .3s}
+.qn{font-size:13px;color:var(--p2);font-weight:600;letter-spacing:.1em}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.2;margin:8px 0 18px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid #fbd3e5;border-radius:16px;padding:15px 16px;font:500 16px/1.35 Inter,sans-serif;color:var(--ink);margin-top:10px;cursor:pointer}
+.opt:active,.opt:hover{border-color:var(--p);background:#ffe6f1}
+.res img{width:100%;border-radius:18px;max-height:300px;object-fit:cover;object-position:center 20%}
+.res h2{font-size:28px;color:var(--p2)}
+.res p{font-size:16px;line-height:1.55;margin-top:12px}
+.res ul{margin:12px 0 0 20px;line-height:1.55}
+.note{font-size:14px;opacity:.75;margin-top:16px;font-style:italic}
+.foot{text-align:center;font-size:13px;opacity:.6;margin-top:22px}
+</style></head><body><div class="wrap">
+
+<section id="start">
+ <div class="hero"><img src="a1.jpg" alt="Альона Пушкар, косметолог">
+  <div class="t"><div class="tag">тест від косметолога</div>
+   <h1>Що зараз <i>найбільше</i> потрібно вашій шкірі?</h1>
+   <p>7 коротких питань, і ви дізнаєтесь, з якої процедури варто почати саме вам. Займе дві хвилини.</p>
+   <button class="btn b1" onclick="go(0)">Пройти тест</button></div></div>
+ <div class="foot">Альона Пушкар · ваш косметолог</div>
+</section>
+
+<section id="quiz" hidden><div class="card">
+ <div class="bar"><div id="bar"></div></div>
+ <div class="qn" id="qn"></div><h2 id="qt"></h2><div id="opts"></div></div></section>
+
+<section id="res" hidden><div class="card res">
+ <img src="a2.jpg" alt="Альона Пушкар у кабінеті">
+ <div class="tag" style="color:var(--p2);margin-top:18px">ваша перша процедура</div>
+ <h2 id="rt"></h2><p id="rw"></p><ul id="rl"></ul><p id="rf"></p>
+ <p class="note">Точну процедуру я підбираю після огляду шкіри. Тест показує, з чого найлогічніше почати.</p>
+ <a class="btn b2" id="book" href="https://t.me/Alona_pushkar" target="_blank" rel="noopener">Записатися на процедуру</a>
+ <a class="btn b3" href="https://t.me/Alona_pushkar" target="_blank" rel="noopener">Написати Альоні</a>
+ <button class="btn b3" onclick="go(0)" style="border:0;background:none">Пройти ще раз</button></div></section>
+
+</div>
+<script>
+// бали: m масаж, p пілінг, n мікронідлінг, r RF-ліфтинг, f фонофорез/барофорез
+const Q=[
+ ["Що найбільше засмучує вас у дзеркалі зранку?",[
+  ["Набряки і втомлений, сіруватий вигляд",{m:3}],["Тьмяний тон, шкіра ніби без сяйва",{p:3}],
+  ["Дрібні зморшки, сліди від висипань або пори",{n:3}],["Овал «поплив», шкіра менш пружна",{r:3}],
+  ["Сухість і стягнутість, навіть після крему",{f:3}]]],
+ ["Як ви спите останнім часом?",[
+  ["Мало і уривками, я мама або працюю допізна",{m:2,f:1}],["Нормально, але прокидаюсь втомленою",{m:1,p:1}],
+  ["Добре, сон не проблема",{n:1,r:1}]]],
+ ["Як поводиться шкіра після вмивання?",[
+  ["Стягує, хочеться швидше нанести крем",{f:3}],["Блищить через кілька годин",{p:2,n:1}],
+  ["Нормально, але колір нерівний",{p:2}],["Нічого особливого не помічаю",{m:1,r:1}]]],
+ ["Скільки вам років?",[["До 30",{p:2,m:1}],["30-40",{m:1,p:1,n:1}],["40-50",{n:1,r:2}],["50+",{r:3,f:1}]]],
+ ["Що з цього було у вас останні пів року?",[
+  ["Стрес, декрет, постійна втома",{m:3}],["Багато сонця або засмаги",{p:2,f:1}],
+  ["Висипання, які лишили сліди",{n:3}],["Схуднення або вікові зміни",{r:3}],["Опалення, кондиціонер, сухе повітря",{f:3}]]],
+ ["Як ви ставитесь до процедур з голочками?",[
+  ["Спокійно, якщо буде результат",{n:2}],["Краще щось м'якше, без голок",{m:1,f:1,r:1}],
+  ["Хочу просто розслабитись і відпочити",{m:3}]]],
+ ["Який результат ви хочете побачити до свят?",[
+  ["Свіже, відпочиле обличчя",{m:3}],["Рівний тон і сяйво",{p:3}],["Гладкіша шкіра, менше слідів",{n:3}],
+  ["Підтягнутий овал",{r:3}],["Зволожена, напитана шкіра",{f:3}]]]
+];
+const R={
+ m:{t:"Масаж обличчя",w:"Ваша шкіра зараз просить <b>відпочинку і кровообігу</b>. Коли ми мало спимо і живемо в поспіху, мікроциркуляція сповільнюється, звідси набряки, сірий тон і відчуття, що обличчя «втомилось».",
+  l:["запускає мікроциркуляцію і повертає живий колір","знімає набряки і затиски","підтягує овал","година, коли ви просто лежите з закритими очима"],
+  f:"Почнімо з масажу, а далі разом підберемо догляд під вашу шкіру."},
+ p:{t:"Пілінг",w:"Вашій шкірі бракує <b>оновлення</b>. Старі клітини накопичуються, тон стає тьмяним, і навіть хороший крем «не працює», бо не проникає.",
+  l:["оновлює шкіру і повертає сяйво","вирівнює тон і сліди від засмаги","готує шкіру, щоб догляд нарешті працював"],
+  f:"Грудень якраз найкращий час для пілінгу: сонця мало, і шкіра встигне оновитись до свят."},
+ n:{t:"Мікронідлінг",w:"Вашій шкірі потрібне <b>глибоке омолодження</b>. Зморшки, сліди постакне і пори видно тоді, коли шкіра повільніше відновлюється сама.",
+  l:["мікропроколи запускають власне оновлення шкіри","мезопрепарати проникають глибоко","розгладжує сліди, звужує пори, зменшує зморшки"],
+  f:"Найкраще працює курсом. Розповім, скільки сеансів потрібно саме вам."},
+ r:{t:"RF-ліфтинг",w:"Вашій шкірі зараз важлива <b>пружність</b>. З роками і після схуднення колагенові волокна слабшають, і овал починає «пливти».",
+  l:["прогріває шкіру і підтягує колагенові та еластинові волокна","підтягує овал і контур","без голок і відновлення, можна одразу йти у справах"],
+  f:"Курсом результат тримається довше. Розповім, скільки процедур потрібно саме вам."},
+ f:{t:"Фонофорез або барофорез",w:"Вашій шкірі бракує <b>вологи і живлення</b>. Опалення, вітер і сухе повітря витягують воду, і шкіра стягує навіть після крему.",
+  l:["фонофорез: ультразвук заводить сироватки глибше","барофорез: засоби проникають під тиском повітря, м'яко і без голок","шкіра стає напитаною, м'якою і сяючою"],
+  f:"Ідеальна процедура на зиму, коли шкіра найбільше страждає від сухості."}
+};
+let i=0,S={};
+const $=id=>document.getElementById(id);
+function go(n){i=n;S={m:0,p:0,n:0,r:0,f:0};$('start').hidden=true;$('res').hidden=true;$('quiz').hidden=false;show();scrollTo(0,0)}
+function show(){const q=Q[i];$('qn').textContent="Питання "+(i+1)+" з "+Q.length;$('qt').textContent=q[0];
+ $('bar').style.width=(i/Q.length*100)+"%";const o=$('opts');o.innerHTML="";
+ q[1].forEach(a=>{const b=document.createElement('button');b.className='opt';b.textContent=a[0];
+  b.onclick=()=>{for(const k in a[1])S[k]+=a[1][k];i++;i<Q.length?show():fin()};o.appendChild(b)})}
+function fin(){let best='m';for(const k in S)if(S[k]>S[best])best=k;const r=R[best];
+ $('quiz').hidden=true;$('res').hidden=false;$('rt').textContent=r.t;$('rw').innerHTML=r.w;
+ $('rl').innerHTML=r.l.map(x=>"<li>"+x+"</li>").join("");$('rf').textContent=r.f;scrollTo(0,0);
+ try{localStorage.setItem('al_res',best)}catch(e){}}
+</script></body></html>
