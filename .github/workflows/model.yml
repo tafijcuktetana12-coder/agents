@@ -1,0 +1,31 @@
+name: model
+on:
+  push:
+    branches: ["model-build"]
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install -q huggingface_hub
+      - name: download and split
+        run: |
+          python - <<'P'
+          from huggingface_hub import snapshot_download
+          p = snapshot_download("Systran/faster-whisper-small", local_dir="m")
+          print(p)
+          P
+          mkdir -p out/fw-small
+          cd m
+          for f in config.json tokenizer.json vocabulary.txt preprocessor_config.json; do [ -f $f ] && cp $f ../out/fw-small/; done
+          split -b 45m -d -a 2 model.bin ../out/fw-small/model.bin.part
+          cd ../out/fw-small && sha256sum ../../m/model.bin | cut -d' ' -f1 > model.sha256 && ls -la
+      - name: push branch
+        run: |
+          cd out
+          git init -q -b whisper-small
+          git config user.name model-bot
+          git config user.email model@users.noreply.github.com
+          git add . && git commit -qm "faster-whisper small для монтажу"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" whisper-small
