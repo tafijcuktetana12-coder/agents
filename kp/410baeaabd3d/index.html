@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Контент-план · Марина Живко · коуч стосунків у парі</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f7f1f2;--ink:#1c1416;--mut:#7a6a6e;--line:#eee2e4;--acc:#E3101F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.ban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:min(30vh,230px);overflow:hidden;background:var(--soft)}
+.ban img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:640px){.ban img:nth-child(n+4){display:none}}
+.hd{padding-block:20px 4px}
+.hd small{color:var(--acc);font-weight:700;letter-spacing:.02em}
+.hd h1{margin:4px 0 0;font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.08}
+.hd h1 i{font-family:"Playfair Display",serif;font-weight:500;color:var(--acc)}
+.hd p{margin:8px 0 0;color:var(--mut);max-width:60ch}
+.stat{display:flex;gap:22px;flex-wrap:wrap;color:var(--mut);font-size:14px;padding-top:12px}
+.stat b{color:var(--ink);font-size:22px;display:block;line-height:1.1}
+.bar{height:8px;background:var(--soft);border-radius:99px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-block:16px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding-bottom:40px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
+.pc:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.im{position:relative;aspect-ratio:4/5;background:var(--soft)}
+.im img{width:100%;height:100%;object-fit:cover;display:block}
+.bd{position:absolute;top:8px;left:8px;background:#fff;color:#1c1416;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
+.st{position:absolute;bottom:8px;left:8px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;color:#fff;background:#2f8f4e}
+.st.wait{background:var(--acc)}
+.tx{padding:10px 12px 12px;font-size:13px;line-height:1.35;font-weight:600}
+.th .im{display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;font-size:14px;font-weight:600;color:var(--ink);background:var(--soft);border-bottom:2px dashed var(--line)}
+.th .st{background:#9a8a8e}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:620px;margin:0 auto 40px}
+.grid button{padding:0;border:0;aspect-ratio:4/5;background:var(--soft);position:relative}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid span{position:absolute;top:6px;left:6px;background:#fff;color:#1c1416;font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px}
+.how{background:var(--soft);border-radius:16px;padding:16px 18px;margin-bottom:40px;max-width:70ch}
+.how h2{margin:0 0 8px;font-size:18px}
+.how ol{margin:0;padding-left:20px}
+.ov{position:fixed;inset:0;background:rgba(10,6,8,.72);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sh{background:#fff;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px max(16px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:800px){.ov{align-items:center}.sh{border-radius:20px}}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.top h3{margin:0;font-size:18px;line-height:1.3}
+.top small{color:var(--mut);display:block;margin-top:4px}
+.x{border:0;background:var(--soft);border-radius:999px;width:44px;height:44px;font-size:20px;flex:none}
+.sl{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px 0;padding-bottom:6px}
+.sl img{flex:none;width:min(78%,340px);aspect-ratio:4/5;object-fit:cover;border-radius:12px;scroll-snap-align:center;background:var(--soft)}
+.nav{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.nav button,.cp{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:0 18px;font-weight:600}
+.cp{background:var(--acc);border-color:var(--acc);color:#fff}
+.cap{white-space:pre-wrap;font-size:15px;background:var(--soft);border-radius:14px;padding:14px;margin-top:10px}
+.tip{font-size:13px;color:var(--mut);margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="ban" id="ban"></div>
+<div class="w">
+<header class="hd"><small id="lb"></small><h1>Мій контент-план <i>на грудень</i></h1>
+<p>Ваші готові каруселі з контент-адвенту: що вже вийшло, що чекає свого дня і які теми далі. Натисніть на пост, щоб побачити всі слайди й скопіювати опис.</p>
+<div class="stat" id="stat"></div><div class="bar"><i id="pr"></i></div></header>
+<nav class="tabs" id="tabs">
+<button data-v="plan" aria-pressed="true">Пости по днях</button>
+<button data-v="grid" aria-pressed="false">Сітка профілю</button>
+<button data-v="how" aria-pressed="false">Як публікувати</button>
+</nav>
+</div>
+<main class="w" id="main"></main>
+<div class="ov" id="ov" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="top"><div><h3 id="mt"></h3><small id="mm"></small></div><button class="x" id="x" aria-label="Закрити">×</button></div>
+<div class="sl" id="sl"></div>
+<div class="nav"><button id="pv">← Назад</button><button id="nx">Далі →</button></div>
+<button class="cp" id="cp">Скопіювати опис</button>
+<p class="tip">Щоб зберегти слайд, натисніть на нього і потримайте.</p>
+<div class="cap" id="cap"></div>
+</div></div>
+<script type="application/json" id="data">{"label": "Марина Живко · коуч стосунків у парі", "acc": "#E3101F", "ban": ["s/b0.jpg", "s/b1.jpg", "s/b2.jpg", "s/b3.jpg", "s/b4.jpg"], "days": [{"n": 1, "t": "Втретє нагадали чоловікові, розсердились і зробили все самі?", "sl": ["s/d1_1.jpg", "s/d1_2.jpg", "s/d1_3.jpg", "s/d1_4.jpg", "s/d1_5.jpg", "s/d1_6.jpg", "s/d1_7.jpg"], "cap": "<b>Втретє нагадала чоловікові, образилась і зробила все сама?<\/b>\n\nЯ Марина Живко, коуч зі стосунків у парі. До мене часто приходять жінки, які <b>вже багато читали й навчались<\/b>, а вдома знову відбувається те саме.\n\nЗдається, що справа в ньому: <i>він просто мене не чує<\/i>. Але в цій історії є момент, з якого ситуація щоразу йде знайомим шляхом. Побачити його зсередини майже неможливо, його видно тільки збоку.\n\nМи всі родом з дитинства. Як жили наші батьки, які стосунки були між ними, ми несвідомо переносимо у своє доросле життя: коли обираємо партнера і коли будуємо стосунки.\n\nХочеш побачити свій сценарій? Для цього є <b>розбір повторюваного сценарію<\/b>: спокійна розмова без осуду. Я ставлю сім запитань: що ти хотіла, що сказала, що він відповів і що ти зробила далі. Так стає видно, де все знову пішло знайомим шляхом.\n\nНапиши в коментарях слово <b>СЦЕНАРІЙ<\/b>, і я розповім, як записатися на розбір ❤\n\nстосунки пара коучстосунків чоловікідружина сценарій дитинство жіночність"}, {"n": 2, "t": "Як любити, не втрачаючи себе?", "sl": ["s/d2_1.jpg", "s/d2_2.jpg", "s/d2_3.jpg", "s/d2_4.jpg", "s/d2_5.jpg", "s/d2_6.jpg", "s/d2_7.jpg"], "cap": "<b>Як любити, не втрачаючи себе?<\/b>\n\nЖінка помічає, що потрібно чоловікові, дітям, мамі. Підхоплює справи ще до того, як попросять. А потім розуміє, що про себе не питала дуже давно.\n\n<i>«Я ж для них стараюсь, а мене ніхто не бачить»<\/i>. За цією фразою часто стоїть звичка з батьківського дому: бути зручною, щоб тебе любили.\n\nКоли ви постійно берете на себе чуже, партнер просто звикає. А всередині накопичується образа, яка виходить сваркою через дрібницю.\n\nЩо можна змінити цього тижня:\n1. Помітити момент, коли знову берете на себе чуже.\n2. Назвати вголос, що потрібно вам.\n3. Дозволити чоловікові відповісти по-своєму.\n\nЯ працюю <b>методом системних рішень<\/b>: дивимось на правила і порядки у вашій системі стосунків.\n\nНапишіть у коментарях слово <b>СЦЕНАРІЙ<\/b>, і я запрошу вас на безкоштовний розбір ❤\n\nстосунки любов пара психологіястосунків сценарій жінка системнірішення"}, {"n": 3, "t": "Хотіла сказати, що зачепило, а відповіла «все добре». Чому так буває?", "sl": ["s/d3_1.jpg", "s/d3_2.jpg", "s/d3_3.jpg", "s/d3_4.jpg", "s/d3_5.jpg", "s/d3_6.jpg", "s/d3_7.jpg"], "cap": "<b>Хотіла сказати, що зачепило, а відповіла «все добре». Чому так буває?<\/b>\n\nЧоловік пожартував при друзях, і вам стало неприємно. Дорогою додому він питає: <i>«Ти чого мовчиш?»<\/i> А ви: «Все добре». А наступного дня сердитесь на нього за дрібницю.\n\nУ голові звучить: «Якщо скажу, буде сварка». Жінка захищає мир у парі. Але <b>невисловлена образа нікуди не дівається<\/b>, вона виходить там, де її не чекали.\n\nМовчання поступово з&#x27;їдає близькість. Чоловік не знає, що вас зачепило, і повторює те саме.\n\nЩо можна сказати: <i>«Мені було неприємно, коли ти так пожартував»<\/i>. Без звинувачень і без «ти завжди». Можна через годину чи наступного дня, коли ви обоє спокійні.\n\nНапишіть у коментарях слово <b>СЦЕНАРІЙ<\/b>, і на безкоштовному розборі ми подивимось, чому ви обираєте мовчання ❤\n\nстосунки образа розмова пара психологіястосунків сценарій близькість"}, {"n": 4, "t": "Три ролі, у які жінка потрапляє в парі: мама, дитина, конкурентка", "sl": ["s/d4_1.jpg", "s/d4_2.jpg", "s/d4_3.jpg", "s/d4_4.jpg", "s/d4_5.jpg", "s/d4_6.jpg", "s/d4_7.jpg"], "cap": "<b>Мама, дитина чи конкурентка: ким ти стаєш поруч із чоловіком?<\/b>\n\nРолі складаються поступово, з того, що ми бачили вдома. Ось три, які тихо забирають близькість:\n\n1. <b>Мама<\/b>: нагадує, перевіряє, повчає. Чоловік почувається хлопчиком, якого контролюють.\n2. <b>Дитина<\/b>: <i>я не знаю, вирішуй ти<\/i>. Разом з відповідальністю жінка віддає і право голосу.\n3. <b>Конкурентка<\/b>: доводить, що вона розумніша і сильніша. Пара перетворюється на змагання, у якому програють обоє.\n\nА хочеться насправді бути жінкою поруч з чоловіком: на рівних, з повагою до себе і до нього.\n\nЦе можливо, коли ти бачиш, звідки взялась твоя роль і що вона тобі колись давала.\n\nНапиши в коментарях слово <b>СЦЕНАРІЙ<\/b>, і почнімо з безкоштовного розбору ❤\n\nстосунки ролі пара психологіястосунків сценарій жінка близькість"}, {"n": 5, "t": "Коли ви повчаєте чоловіка, ким ви стаєте для нього в цю мить?", "sl": ["s/d5_1.jpg", "s/d5_2.jpg", "s/d5_3.jpg", "s/d5_4.jpg", "s/d5_5.jpg", "s/d5_6.jpg", "s/d5_7.jpg"], "cap": "<b>Коли ти повчаєш чоловіка, ким ти стаєш для нього?<\/b>\n\n<i>Дай я сама, ти не вмієш.<\/i> Ти хочеш як краще, а він замовкає або дратується.\n\nУ цю мить жінка часто стає <b>для чоловіка мамою<\/b>, а він поруч з мамою стає хлопчиком. І зникає пара.\n\nЗамість <i>ти робиш не так<\/i> скажи, <b>що відчуваєш і чого хочеш<\/b>, і дай йому зробити по-своєму.\n\nАле ж він справді робить не так? А що тобі важливіше: бути правою чи бути поруч?\n\nНапиши в коментарях слово <b>СЦЕНАРІЙ<\/b>, і на розборі ми подивимось на вашу пару ❤\n\nстосунки пара чоловік жінка психологія сценарії коучстосунків"}, {"n": 6, "t": "Миколай: подарунок собі, увага до власних бажань", "sl": ["s/d6_1.jpg", "s/d6_2.jpg", "s/d6_3.jpg", "s/d6_4.jpg", "s/d6_5.jpg", "s/d6_6.jpg", "s/d6_7.jpg"], "cap": "<b>Подарунок собі на Миколая: увага до власних бажань<\/b>\n\nБагато жінок у парі <b>так звикають підлаштовуватися<\/b>, що вже й не пам&#x27;ятають, чого хочуть самі. А потім чекають, що чоловік вгадає.\n\nПрактика: напиши 10 речей, які тобі приємні, вибери одну і спокійно скажи про неї чоловікові.\n\nВін усе одно не зробить? Часто чоловіки не роблять, бо не знають, що саме потрібно.\n\nНапиши в коментарях слово <b>СЦЕНАРІЙ<\/b>, і ми розберемо, як говорити про свої бажання ❤\n\nмиколай стосунки пара бажання жінка психологія чоловік"}, {"n": 7, "t": "«Я не знаю, не вмію, не хочу»: коли жінка стає дитиною в парі", "sl": ["s/d7_1.jpg", "s/d7_2.jpg", "s/d7_3.jpg", "s/d7_4.jpg", "s/d7_5.jpg", "s/d7_6.jpg", "s/d7_7.jpg"], "cap": "<b>Я не знаю, не вмію, не хочу: коли жінка стає дитиною в парі<\/b>\n\nЗдається, що так ти довіряєш чоловікові. Але поступово він починає бачити поруч дитину, а з дитиною пристрасті не будують.\n\n<b>Маленький крок<\/b>: ухвали одне рішення, яке зазвичай перекладаєш на чоловіка, і скажи спокійно: <i>я вирішила так<\/i>.\n\nДоросла жінка в парі не мусить усе знати, але може сказати: я хочу, мені важливо.\n\nНапиши в коментарях слово <b>СЦЕНАРІЙ<\/b> ❤\n\nстосунки пара психологіястосунків жінка чоловік сценарій повага"}, {"n": 8, "t": "Чому чоловік бачить у вас суперницю?", "sl": ["s/d8_1.jpg", "s/d8_2.jpg", "s/d8_3.jpg", "s/d8_4.jpg", "s/d8_5.jpg", "s/d8_6.jpg", "s/d8_7.jpg"], "cap": "<b>Чому чоловік бачить у тобі суперницю?<\/b>\n\nКоли в парі постійно з&#x27;ясовується, хто правий, двоє стають суперниками. Чоловік відчуває, що його не потребують, а жінка почувається самотньою.\n\n<b>Маленький крок<\/b>: коли він пропонує рішення, спитай: як ти це бачиш? І дай договорити.\n\nСтосунки тримаються на повазі до внеску обох ❤\n\nНапиши в коментарях слово <b>СЦЕНАРІЙ<\/b>\n\nстосунки пара сильнажінка чоловік психологія близькість союз"}, {"n": 9, "t": "Що ви бачили між мамою і татом і що повторюєте сьогодні?", "sl": ["s/d9_1.jpg", "s/d9_2.jpg", "s/d9_3.jpg", "s/d9_4.jpg", "s/d9_5.jpg", "s/d9_6.jpg", "s/d9_7.jpg"], "cap": "<b>Що ти бачила між мамою і татом і що повторюєш сьогодні?<\/b>\n\nМама мовчки ображалась, і ти теж замовкаєш. Мама тягнула все сама, і ти не вмієш просити допомоги.\n\n<b>Практика<\/b>: запиши три фрази мами про чоловіків і як вони проявляються у вашій парі.\n\nРозпізнати сценарій означає звільнити себе ❤\n\nНапиши в коментарях слово <b>СЦЕНАРІЙ<\/b>\n\nстосунки сценарій батьки пара психологія жінка дитинство"}, {"n": 10, "t": "Чому вік у парі рахується від дня, коли ви разом?", "sl": ["s/d10_1.jpg", "s/d10_2.jpg", "s/d10_3.jpg", "s/d10_4.jpg", "s/d10_5.jpg", "s/d10_6.jpg", "s/d10_7.jpg"], "cap": "<b>Чому вік пари рахується від дня, коли ви разом?<\/b>\n\nКоли двоє стають парою, народжуються стосунки зі своїм віком і етапами.\n\n<b>Перші роки<\/b>: все нове і яскраве.\n<b>Кризи віку пари<\/b>: сварки і сумніви часто збігаються з етапами.\n<b>Зріла пара<\/b>: довіра і глибока близькість.\n\nКоли знаєш свій етап, легше пройти кризу разом ❤\n\nНапиши в коментарях слово <b>СЦЕНАРІЙ<\/b>\n\nстосунки пара вікпари кризи психологія любов близькість"}, {"n": 11, "t": "Після розлучення знову чекаю, чи визначиться він. Що повторюється?", "sl": ["s/d11_1.jpg", "s/d11_2.jpg", "s/d11_3.jpg", "s/d11_4.jpg", "s/d11_5.jpg", "s/d11_6.jpg", "s/d11_7.jpg"], "cap": "<b>Після розлучення знову чекаю, чи визначиться він. Що повторюється?<\/b>\n\nСценарій очікування часто йде з дитинства: чекати на увагу, похвалу, на те, що помітять. Знайоме здається безпечним, навіть коли болить.\n\n<b>Маленький крок<\/b>: запитай себе, чого хочу я в цих стосунках, і подивись, чи отримуєш ти це.\n\nЗдорові стосунки будуються з людиною, яка теж обирає тебе ❤\n\nНапиши в коментарях слово <b>СЦЕНАРІЙ<\/b>\n\nстосунки розлучення сценарій очікування самооцінка психологія жінка"}, {"n": 12, "t": "Чотири ролі в житті жінки: дочка, жінка, дружина, мама", "sl": ["s/d12_1.jpg", "s/d12_2.jpg", "s/d12_3.jpg", "s/d12_4.jpg", "s/d12_5.jpg", "s/d12_6.jpg", "s/d12_7.jpg"], "cap": "<b>Дочка, жінка, дружина, мама: яка роль забирає тебе всю?<\/b>\n\nКожна з нас щодня перемикається між ролями. Коли одна займає все місце, решта починають страждати.\n\nНайчастіше забувають роль <b>жінки<\/b>: твої бажання, красу, відпочинок. А саме вона дає сили всім іншим ролям ❤\n\nПодивись, яка роль зараз займає найбільше, а яка майже зникла, і зроби маленький крок для тієї, що зникла.\n\nНапиши в коментарях слово <b>СЦЕНАРІЙ<\/b> 😉\n\nжінка ролі стосунки мама дружина психологія баланс"}, {"n": 13, "t": "Як попросити чоловіка про допомогу, щоб він почув?", "sl": [], "cap": ""}, {"n": 14, "t": "Карта стосунків: що ви побачите на сесії?", "sl": [], "cap": ""}, {"n": 15, "t": "Мені 69, і я досі вчуся любити", "sl": [], "cap": ""}, {"n": 16, "t": "Як ви обираєте партнера і звідки береться цей вибір?", "sl": [], "cap": ""}, {"n": 17, "t": "«Все тримається на мені»: звідки звичка підхоплювати чужі справи?", "sl": [], "cap": ""}, {"n": 18, "t": "Домовленості в парі: чому вони не виконуються?", "sl": [], "cap": ""}, {"n": 19, "t": "Історія жінки після розбору", "sl": [], "cap": ""}, {"n": 20, "t": "Свята з батьками: як не повертатися в роль дитини?", "sl": [], "cap": ""}, {"n": 21, "t": "Сім питань, які я ставлю на розборі", "sl": [], "cap": ""}, {"n": 22, "t": "Що змінюється в чоловікові, коли змінюється жінка?", "sl": [], "cap": ""}, {"n": 23, "t": "Як сказати про образу без сварки?", "sl": [], "cap": ""}, {"n": 24, "t": "Святвечір: про що мовчать жінки за святковим столом", "sl": [], "cap": ""}, {"n": 25, "t": "Різдво і батьківська сім'я: як прийняти своє коріння", "sl": [], "cap": ""}, {"n": 26, "t": "ДНК щасливих стосунків: для кого ця програма?", "sl": [], "cap": ""}, {"n": 27, "t": "Жіночність і сила: як їх поєднати?", "sl": [], "cap": ""}, {"n": 28, "t": "Підсумки року у стосунках: 5 питань собі", "sl": [], "cap": ""}, {"n": 29, "t": "Що пишуть жінки після роботи зі мною", "sl": [], "cap": ""}, {"n": 30, "t": "Нові стосунки в новому році: з чого почати?", "sl": [], "cap": ""}, {"n": 31, "t": "Запрошення в програму «ДНК щасливих стосунків»", "sl": [], "cap": ""}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const NOW=new Date();
+const DN=['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/&lt;(\/?)(b|i|u)&gt;/g,'<$1$2>');
+const plain=s=>{const t=document.createElement('div');t.innerHTML=rich(s);return t.textContent};
+const when=n=>new Date(Date.UTC(2026,11,n,7,0));
+const out=n=>NOW>=when(n);
+const title=d=>{const m=d.cap.match(/<b>([^<]{3,})<\/b>/);return m?m[1]:(d.t||'День '+d.n)};
+const P=D.days.filter(d=>d.sl.length);
+let cur=null,view=(location.hash||'#plan').slice(1);
+document.getElementById('lb').textContent=D.label;
+document.getElementById('ban').innerHTML=D.ban.map(s=>`<img src="${esc(s)}" alt="">`).join('');
+if(!D.ban.length)document.getElementById('ban').hidden=true;
+const pub=P.filter(d=>out(d.n)).length;
+document.getElementById('stat').innerHTML=`<div><b>${P.length}</b>готових постів</div><div><b>${pub}</b>уже вийшли</div><div><b>${P.length-pub}</b>чекають свого дня</div><div><b>31</b>день у плані</div>`;
+document.getElementById('pr').style.width=Math.round(P.length/31*100)+'%';
+const main=document.getElementById('main');
+function card(d){const w=!out(d.n),dt=when(d.n);
+ if(!d.sl.length)return `<div class="pc th"><div class="im">${esc(d.t)}<span class="bd">${d.n} грудня</span><span class="st">Тема, пост готується</span></div><div class="tx">${DN[dt.getDay()]}</div></div>`;
+ return `<button class="pc" data-n="${d.n}"><div class="im"><img loading="lazy" src="${esc(d.sl[0])}" alt=""><span class="bd">${d.n} грудня</span><span class="st ${w?'wait':''}">${w?'Чекає свого дня':'Вийшов'}</span></div><div class="tx">${esc(title(d))}</div></button>`}
+function plan(){main.innerHTML=`<div class="row">${D.days.map(card).join('')}</div>`}
+function grid(){main.innerHTML=`<div class="grid">${P.slice().reverse().map(d=>`<button data-n="${d.n}" aria-label="${esc(title(d))}"><img loading="lazy" src="${esc(d.sl[0])}" alt=""><span>${d.n}.12</span></button>`).join('')}</div>`}
+function how(){main.innerHTML=`<div class="how"><h2>Як опублікувати пост за 2 хвилини</h2><ol>
+<li>Відкрийте пост дня і збережіть усі слайди: натисніть на слайд і потримайте.</li>
+<li>Натисніть <b>«Скопіювати опис»</b>.</li>
+<li>В Instagram створіть допис, виберіть слайди по порядку і вставте опис.</li>
+<li>Опублікуйте, а за пів години відповідайте на коментарі: так допис показують більшій кількості людей.</li></ol>
+<p class="tip">Пости, які чекають свого дня, вже можна дивитися наперед. Нові дні з'являються тут самі.</p></div>`}
+function show(){for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',b.dataset.v===view);(view==='grid'?grid:view==='how'?how:plan)()}
+function open(n){cur=D.days.find(d=>d.n===n);if(!cur)return;
+ document.getElementById('mt').textContent=title(cur);
+ document.getElementById('mm').textContent=`${n} грудня · ${cur.sl.length} слайдів · ${out(n)?'вийшов':'чекає свого дня'}`;
+ document.getElementById('sl').innerHTML=cur.sl.map(s=>`<img src="${esc(s)}" alt="">`).join('');
+ document.getElementById('cap').innerHTML=rich(cur.cap);
+ document.getElementById('cp').textContent='Скопіювати опис';
+ document.getElementById('ov').hidden=false;document.getElementById('x').focus()}
+const close=()=>{document.getElementById('ov').hidden=true};
+const step=k=>{const s=document.getElementById('sl');s.scrollBy({left:k*s.clientWidth*.8,behavior:'smooth'})};
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;history.replaceState(null,'','#'+view);show()});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)open(+b.dataset.n)});
+document.getElementById('x').onclick=close;
+document.getElementById('ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.getElementById('pv').onclick=()=>step(-1);document.getElementById('nx').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(document.getElementById('ov').hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+document.getElementById('cp').onclick=async()=>{const b=document.getElementById('cp'),t=plain(cur.cap);try{await navigator.clipboard.writeText(t);b.textContent='Скопійовано ❤'}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('cap'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Текст виділено, скопіюйте'}};
+addEventListener('hashchange',()=>{view=(location.hash||'#plan').slice(1);show()});
+show();
+}
+</script>
+</body></html>
