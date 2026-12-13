@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Контент-план · @zalizna_khrystyna</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f7f1f2;--ink:#1c1416;--mut:#7a6a6e;--line:#eee2e4;--acc:#E8731A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.ban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:min(30vh,230px);overflow:hidden;background:var(--soft)}
+.ban img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:640px){.ban img:nth-child(n+4){display:none}}
+.hd{padding-block:20px 4px}
+.hd small{color:var(--acc);font-weight:700;letter-spacing:.02em}
+.hd h1{margin:4px 0 0;font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.08}
+.hd h1 i{font-family:"Playfair Display",serif;font-weight:500;color:var(--acc)}
+.hd p{margin:8px 0 0;color:var(--mut);max-width:60ch}
+.stat{display:flex;gap:22px;flex-wrap:wrap;color:var(--mut);font-size:14px;padding-top:12px}
+.stat b{color:var(--ink);font-size:22px;display:block;line-height:1.1}
+.bar{height:8px;background:var(--soft);border-radius:99px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-block:16px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding-bottom:40px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
+.pc:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.im{position:relative;aspect-ratio:4/5;background:var(--soft)}
+.im img{width:100%;height:100%;object-fit:cover;display:block}
+.bd{position:absolute;top:8px;left:8px;background:#fff;color:#1c1416;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
+.st{position:absolute;bottom:8px;left:8px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;color:#fff;background:#2f8f4e}
+.st.wait{background:var(--acc)}
+.tx{padding:10px 12px 12px;font-size:13px;line-height:1.35;font-weight:600}
+.th .im{display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;font-size:14px;font-weight:600;color:var(--ink);background:var(--soft);border-bottom:2px dashed var(--line)}
+.th .st{background:#9a8a8e}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:620px;margin:0 auto 40px}
+.grid button{padding:0;border:0;aspect-ratio:4/5;background:var(--soft);position:relative}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid span{position:absolute;top:6px;left:6px;background:#fff;color:#1c1416;font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px}
+.how{background:var(--soft);border-radius:16px;padding:16px 18px;margin-bottom:40px;max-width:70ch}
+.how h2{margin:0 0 8px;font-size:18px}
+.how ol{margin:0;padding-left:20px}
+.ov{position:fixed;inset:0;background:rgba(10,6,8,.72);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sh{background:#fff;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px max(16px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:800px){.ov{align-items:center}.sh{border-radius:20px}}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.top h3{margin:0;font-size:18px;line-height:1.3}
+.top small{color:var(--mut);display:block;margin-top:4px}
+.x{border:0;background:var(--soft);border-radius:999px;width:44px;height:44px;font-size:20px;flex:none}
+.sl{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px 0;padding-bottom:6px}
+.sl img{flex:none;width:min(78%,340px);aspect-ratio:4/5;object-fit:cover;border-radius:12px;scroll-snap-align:center;background:var(--soft)}
+.nav{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.nav button,.cp{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:0 18px;font-weight:600}
+.cp{background:var(--acc);border-color:var(--acc);color:#fff}
+.cap{white-space:pre-wrap;font-size:15px;background:var(--soft);border-radius:14px;padding:14px;margin-top:10px}
+.tip{font-size:13px;color:var(--mut);margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="ban" id="ban"></div>
+<div class="w">
+<header class="hd"><small id="lb"></small><h1>Мій контент-план <i>на грудень</i></h1>
+<p>Ваші готові каруселі з контент-адвенту: що вже вийшло, що чекає свого дня і які теми далі. Натисніть на пост, щоб побачити всі слайди й скопіювати опис.</p>
+<div class="stat" id="stat"></div><div class="bar"><i id="pr"></i></div></header>
+<nav class="tabs" id="tabs">
+<button data-v="plan" aria-pressed="true">Пости по днях</button>
+<button data-v="grid" aria-pressed="false">Сітка профілю</button>
+<button data-v="how" aria-pressed="false">Як публікувати</button>
+</nav>
+</div>
+<main class="w" id="main"></main>
+<div class="ov" id="ov" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="top"><div><h3 id="mt"></h3><small id="mm"></small></div><button class="x" id="x" aria-label="Закрити">×</button></div>
+<div class="sl" id="sl"></div>
+<div class="nav"><button id="pv">← Назад</button><button id="nx">Далі →</button></div>
+<button class="cp" id="cp">Скопіювати опис</button>
+<p class="tip">Щоб зберегти слайд, натисніть на нього і потримайте.</p>
+<div class="cap" id="cap"></div>
+</div></div>
+<script type="application/json" id="data">{"label": "@zalizna_khrystyna", "acc": "#E8731A", "ban": ["s/b0.jpg", "s/b1.jpg", "s/b2.jpg", "s/b3.jpg", "s/b4.jpg"], "days": [{"n": 13, "t": "", "sl": ["s/d13_1.jpg", "s/d13_2.jpg", "s/d13_3.jpg", "s/d13_4.jpg", "s/d13_5.jpg", "s/d13_6.jpg", "s/d13_7.jpg"], "cap": "<b>Реклама злила бюджет, а заявок нуль? 🙈<\/b>\n\nЗнайома історія: натиснула «Просувати», поставила кілька сотень гривень, охоплення росте, а в директі тиша.\n\nНайчастіше причина в одному з трьох:\n1. <b>Людям нікуди йти далі.<\/b> Профіль не пояснює, що ти продаєш і як записатись.\n2. <b>Аудиторія «всі».<\/b> Instagram показує рекламу тим, хто дешево клікає, хоча купувати вони не планують.\n3. <b>Креатив говорить про тебе.<\/b> А людина в стрічці шукає себе і свою проблему.\n\nПерш ніж знову платити, перевір ці три речі. Збережи допис, щоб не загубити 🧡\n\nПідпишись, щоб не пропустити наступні розбори 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 14, "t": "", "sl": ["s/d14_1.jpg", "s/d14_2.jpg", "s/d14_3.jpg", "s/d14_4.jpg", "s/d14_5.jpg", "s/d14_6.jpg", "s/d14_7.jpg"], "cap": "<b>«Просувати допис» чи рекламний кабінет? 🤔<\/b>\n\nСиня кнопка під дописом зручна: кілька натискань, і реклама вже йде. Для впізнаваності цього може вистачити.\n\nАле для заявок і продажів потрібен <b>рекламний кабінет<\/b>:\n• мета (повідомлення, заявки, переходи)\n• кілька креативів і аудиторій одночасно\n• ціна кожної заявки, яку видно одразу\n\nКабінет спочатку лякає, але один раз налаштована структура потім працює місяцями.\n\nНапиши мені в Direct, і я підкажу, з чого почати саме тобі 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 15, "t": "", "sl": ["s/d15_1.jpg", "s/d15_2.jpg", "s/d15_3.jpg", "s/d15_4.jpg", "s/d15_5.jpg", "s/d15_6.jpg", "s/d15_7.jpg"], "cap": "<b>«Таргет у моїй ніші не працює». Серйозно? 😉<\/b>\n\nНайчастіше за цією фразою стоїть одна реклама на 3 дні з одним креативом і аудиторією «на око». Це не перевірка ніші, це одна спроба.\n\nТвої клієнти вже в Instagram: зранку з кавою, ввечері перед сном. Різниться лише шлях до покупки, тому <b>стратегія під кожну нішу своя<\/b>.\n\nЯкщо вже пробувала і злила гроші, треба розібратись, що саме не спрацювало: аудиторія, креатив, профіль чи мета.\n\nПідпишись, щоб не пропустити наступні розбори 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 16, "t": "", "sl": ["s/d16_1.jpg", "s/d16_2.jpg", "s/d16_3.jpg", "s/d16_4.jpg", "s/d16_5.jpg", "s/d16_6.jpg", "s/d16_7.jpg"], "cap": "<b>Скільки грошей потрібно на перший тест реклами? 💸<\/b>\n\nОдна цифра для всіх не працює: бюджет залежить від ніші, міста і ціни продукту.\n\nАле є правило: <b>реклама спершу вчиться<\/b>. Якщо бюджет зовсім маленький, Instagram не встигає зібрати дані, і заявки виходять дорогими.\n\nТест купує тобі знання: яка аудиторія твоя, який креатив зупиняє, скільки коштує заявка. Потім масштабуєш тільки те, що вже спрацювало.\n\nМало бюджету? Одна добре налаштована кампанія краща за три «на всяк випадок».\n\nНапиши мені в Direct, і я підкажу, з чого почати саме тобі 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 17, "t": "", "sl": ["s/d17_1.jpg", "s/d17_2.jpg", "s/d17_3.jpg", "s/d17_4.jpg", "s/d17_5.jpg", "s/d17_6.jpg", "s/d17_7.jpg"], "cap": "<b>5 ознак, що профіль ще не готовий до реклами ✋<\/b>\n\nРеклама веде в профіль, і там людина за кілька секунд вирішує: написати чи закрити.\n\n1. <b>Шапка не пояснює<\/b>, що ти робиш і для кого.\n2. <b>Немає закріплених дописів<\/b>: хто ти, що пропонуєш, відгуки.\n3. <b>Останній допис давно<\/b>: здається, що ти вже не працюєш.\n4. <b>Немає відгуків і результатів.<\/b>\n5. <b>Незрозуміло, як записатись.<\/b>\n\nЗнайшла у себе? Це виправляється за один вечір, і тоді реклама працює значно краще 🧡\n\nПідпишись, щоб не пропустити наступні розбори 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 18, "t": "", "sl": ["s/d18_1.jpg", "s/d18_2.jpg", "s/d18_3.jpg", "s/d18_4.jpg", "s/d18_5.jpg", "s/d18_6.jpg", "s/d18_7.jpg"], "cap": "<b>Чому твою рекламу гортають за пів секунди? ⚡<\/b>\n\nУ стрічці в тебе є мить. Якщо перший кадр схожий на сотні інших, людина пролетить повз.\n\n<b>Не зупиняє:<\/b> логотип на весь екран, стокове фото, «знижка 20%» без контексту.\n<b>Зупиняє:<\/b> живе фото, питання, в якому людина впізнає себе, конкретика і контраст.\n\nНемає гарних фото? Прості фото з телефону часто працюють краще: людям цікава справжність.\n\nНапиши мені в Direct, і я підкажу, з чого почати саме тобі 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 19, "t": "", "sl": ["s/d19_1.jpg", "s/d19_2.jpg", "s/d19_3.jpg", "s/d19_4.jpg", "s/d19_5.jpg", "s/d19_6.jpg", "s/d19_7.jpg"], "cap": "<b>Ти ж не підеш на перше побачення в піжамі? 😅<\/b>\n\nРеклама і є першою зустріччю людини з тобою. Вона ще не знає, яка ти класна. Вона бачить одну картинку і пару рядків, і вирішує за секунду.\n\nРозмите фото, дрібний текст і загальні фрази виглядають як та сама піжама.\n\nЧітке фото, одна думка і зрозуміла дія перетворюють першу зустріч на розмову, а розмову на клієнта 🧡\n\nПідпишись, щоб не пропустити наступні розбори 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 20, "t": "", "sl": ["s/d20_1.jpg", "s/d20_2.jpg", "s/d20_3.jpg", "s/d20_4.jpg", "s/d20_5.jpg", "s/d20_6.jpg", "s/d20_7.jpg"], "cap": "<b>Що я роблю в перші 4 дні після запуску реклами? 👀<\/b>\n\n<b>День 1.<\/b> Перевіряю, чи все працює: покази, перевірка, директ і посилання.\n<b>День 2.<\/b> Дивлюсь перші цифри: які креативи клікають, яка аудиторія реагує.\n<b>Дні 3-4.<\/b> Вимикаю те, що не працює, і даю більше бюджету тому, що приносить заявки.\n\nІ ти отримуєш зрозумілий звіт: що працює, що змінила і чому.\n\nРазове налаштування: аналіз бізнесу, стратегія, 5 креативів, до 3 груп оголошень, запуск і 4 дні супроводу.\n\nНапиши мені в Direct, і я підкажу, з чого почати саме тобі 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 21, "t": "", "sl": ["s/d21_1.jpg", "s/d21_2.jpg", "s/d21_3.jpg", "s/d21_4.jpg", "s/d21_5.jpg", "s/d21_6.jpg", "s/d21_7.jpg"], "cap": "<b>Чи запускати рекламу в грудні, коли «все дорого»? 🎄<\/b>\n\nКонкуренція перед святами справді вища. Але люди зараз більше в телефоні, шукають подарунки і готові витрачати.\n\nГрудень особливо підходить, якщо твій продукт можна <b>подарувати чи запланувати<\/b>.\n\nЯк не злити бюджет:\n• запускай заздалегідь, за кілька тижнів до свят\n• говори святковою мовою\n• бий у теплу аудиторію\n\nПродукт не святковий? Збирай аудиторію на січень, коли люди планують зміни 🧡\n\nПідпишись, щоб не пропустити наступні розбори 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 22, "t": "", "sl": ["s/d22_1.jpg", "s/d22_2.jpg", "s/d22_3.jpg", "s/d22_4.jpg", "s/d22_5.jpg", "s/d22_6.jpg", "s/d22_7.jpg"], "cap": "<b>Чому «жінки 25-45» ще не аудиторія? 🎯<\/b>\n\nУ цю групу потрапляють мільйони різних людей: студентка, мама трьох дітей, власниця бізнесу. Реклама для всіх одночасно не говорить ні з ким.\n\nЯ починаю з людини: що в неї болить, що вона вже пробувала, скільки готова платити, на кого підписана в Instagram.\n\nА ще є <b>тепла аудиторія<\/b>: ті, хто вже дивився твої сторіс чи писав у директ. Про неї часто забувають, а вона найцінніша.\n\nНапиши мені в Direct, і я підкажу, з чого почати саме тобі 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 23, "t": "", "sl": ["s/d23_1.jpg", "s/d23_2.jpg", "s/d23_3.jpg", "s/d23_4.jpg", "s/d23_5.jpg", "s/d23_6.jpg", "s/d23_7.jpg"], "cap": "<b>Як я шукаю рекламу, яка продає? 🧪<\/b>\n\nНіхто не знає наперед, що спрацює. Тому я не вгадую, а перевіряю.\n\n1. Формую <b>гіпотези<\/b>: яка тема, який формат, яка аудиторія.\n2. Запускаю кілька зв&#x27;язок з однаковим бюджетом.\n3. Порівнюю ціну заявки і <b>посилюю найкраще<\/b>.\n4. Постійно додаю нові варіанти, бо реклама з часом «вигорає».\n\nТест окупається тим, що решта бюджету йде в найкращу рекламу.\n\nПідпишись, щоб не пропустити наступні розбори 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 24, "t": "", "sl": ["s/d24_1.jpg", "s/d24_2.jpg", "s/d24_3.jpg", "s/d24_4.jpg", "s/d24_5.jpg", "s/d24_6.jpg", "s/d24_7.jpg"], "cap": "<b>Як обрати таргетолога і не помилитися? 🤝<\/b>\n\nДовірити рекламу страшно, і це нормально. Тому питай ще до оплати:\n\n<b>Про стратегію.<\/b> Чи питають тебе про бізнес, клієнтів і продукт?\n<b>Про звіти.<\/b> Як часто, що в них і чи пояснять цифри простими словами?\n<b>Про зв&#x27;язок.<\/b> Коли можна написати і отримати відповідь?\n\nІ будь обережна з гарантіями точної кількості заявок. Чесний таргетолог обіцяє процес: тест, аналіз, оптимізацію і зрозумілі звіти.\n\nНапиши мені в Direct, і я підкажу, з чого почати саме тобі 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 25, "t": "", "sl": ["s/d25_1.jpg", "s/d25_2.jpg", "s/d25_3.jpg", "s/d25_4.jpg", "s/d25_5.jpg", "s/d25_6.jpg", "s/d25_7.jpg"], "cap": "<b>Веселого Різдва! 🎄<\/b>\n\nЩо я побажала б кожному власнику бізнесу:\n🧡 клієнтів, які цінують саме тебе\n🧡 сміливості показуватись і пробувати\n🧡 часу на себе, родину і нові ідеї\n🧡 і трохи різдвяного дива частіше, ніж раз на рік\n\nКожен, хто сьогодні продовжує свою справу, вже молодець.\n\nДякую, що ти тут ❤\n\nПідпишись, щоб не пропустити наступні розбори 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 26, "t": "", "sl": ["s/d26_1.jpg", "s/d26_2.jpg", "s/d26_3.jpg", "s/d26_4.jpg", "s/d26_5.jpg", "s/d26_6.jpg", "s/d26_7.jpg"], "cap": "<b>Налаштувати рекламу самій чи довірити? 🤔<\/b>\n\n<b>Самій підходить<\/b>, коли бюджет невеликий, є час і хочеться розуміти кожну гривню.\n\n<b>Довірити варто<\/b>, коли часу мало, бюджет уже відчутний, а результат потрібен швидше.\n\nДля тих, хто хоче сама, є навчання «Налаштуй рекламу собі сам»: індивідуально в Zoom, покроково для твого бізнесу, з записом і 7 днями підтримки.\n\nНапиши мені в Direct, і я підкажу, з чого почати саме тобі 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 27, "t": "", "sl": ["s/d27_1.jpg", "s/d27_2.jpg", "s/d27_3.jpg", "s/d27_4.jpg", "s/d27_5.jpg", "s/d27_6.jpg", "s/d27_7.jpg"], "cap": "<b>3 цифри в рекламному кабінеті, на які справді треба дивитись 📊<\/b>\n\n1. <b>CTR<\/b>: чи зупиняє реклама. Низький означає, що креатив не чіпляє.\n2. <b>CPC<\/b>: скільки коштує клік. Дивись у динаміці: якщо росте, реклама вигорає.\n3. <b>Ціна заявки<\/b>: головне. Саме вона показує, чи окупається реклама.\n\nЯк зрозуміти, що ціна добра? Порівняй із тим, скільки ти заробляєш з одного клієнта.\n\nЗбережи, щоб мати під рукою 🧡\n\nПідпишись, щоб не пропустити наступні розбори 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 28, "t": "", "sl": ["s/d28_1.jpg", "s/d28_2.jpg", "s/d28_3.jpg", "s/d28_4.jpg", "s/d28_5.jpg", "s/d28_6.jpg", "s/d28_7.jpg"], "cap": "<b>«Вимкнула через 2 дні, бо дорого» 🙈<\/b>\n\nНайчастіша помилка тих, хто запускає рекламу сам.\n\nУ перші дні Instagram ще вчиться, і цифри стрибають. Якщо вимкнути зараз, гроші пішли на навчання, яке так і не завершилось.\n\nЩе одна пастка: змінювати щось щодня. Кожна зміна запускає навчання заново.\n\n<b>Дивись на тенденцію за кілька днів<\/b>, і змінюй тільки тоді, коли бачиш явну причину.\n\nНапиши мені в Direct, і я підкажу, з чого почати саме тобі 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 29, "t": "", "sl": ["s/d29_1.jpg", "s/d29_2.jpg", "s/d29_3.jpg", "s/d29_4.jpg", "s/d29_5.jpg", "s/d29_6.jpg", "s/d29_7.jpg"], "cap": "<b>Що я бачу в чужому кабінеті за годину консультації? 🔍<\/b>\n\n1. <b>Кабінет і кампанії<\/b>: мети, аудиторії, бюджет. Часто проблема видна вже тут.\n2. <b>Креативи<\/b>: що зупиняє, що заважає, що замінити.\n3. <b>Сторінку<\/b>: шапку, закріплені дописи, відгуки.\n4. <b>Бізнес-модель<\/b>: чи окупиться реклама з твоєю ціною.\n\nПісля розбору ти маєш план: що виправити зараз і що протестувати далі.\n\nПідпишись, щоб не пропустити наступні розбори 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 30, "t": "", "sl": ["s/d30_1.jpg", "s/d30_2.jpg", "s/d30_3.jpg", "s/d30_4.jpg", "s/d30_5.jpg", "s/d30_6.jpg", "s/d30_7.jpg"], "cap": "<b>Січень: добрий місяць, щоб почати рекламу? 📅<\/b>\n\nЛюди в січні ставлять цілі і шукають, з ким почати новий рік. Якщо твоя реклама буде перед очима саме зараз, вибір може впасти на тебе.\n\nЩо зробити до кінця року:\n• оновити шапку і закріплені дописи\n• зібрати відгуки за рік\n• записати, хто твій клієнт і що в нього болить\n• визначити бюджет на тест і мету\n\nТоді в січні реклама стартує одразу, без метушні 🧡\n\nНапиши мені в Direct, і я підкажу, з чого почати саме тобі 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}, {"n": 31, "t": "", "sl": ["s/d31_1.jpg", "s/d31_2.jpg", "s/d31_3.jpg", "s/d31_4.jpg", "s/d31_5.jpg", "s/d31_6.jpg", "s/d31_7.jpg"], "cap": "<b>З Новим роком! 🎉<\/b>\n\nЯкщо у 2027 хочеш клієнтів з Instagram, почни з цього:\n1. <b>Знай свого клієнта<\/b>: що болить, чого хоче, що вже пробував.\n2. <b>Підготуй профіль<\/b>: шапка, закріплені дописи, відгуки, чітка дія.\n3. <b>Тестуй замість того, щоб вгадувати<\/b>, і не вимикай рекламу на емоціях.\n4. <b>Будь на зв&#x27;язку<\/b>: швидка відповідь часто вирішує все.\n\nДякую, що цей місяць була зі мною ❤\n\nПідпишись, щоб не пропустити наступні розбори 🧡\n\nтаргет реклама інстаграм клієнти бізнес просування заявки"}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const NOW=new Date();
+const DN=['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/&lt;(\/?)(b|i|u)&gt;/g,'<$1$2>');
+const plain=s=>{const t=document.createElement('div');t.innerHTML=rich(s);return t.textContent};
+const when=n=>new Date(Date.UTC(2026,11,n,7,0));
+const out=n=>NOW>=when(n);
+const title=d=>{const m=d.cap.match(/<b>([^<]{3,})<\/b>/);return m?m[1]:(d.t||'День '+d.n)};
+const P=D.days.filter(d=>d.sl.length);
+let cur=null,view=(location.hash||'#plan').slice(1);
+document.getElementById('lb').textContent=D.label;
+document.getElementById('ban').innerHTML=D.ban.map(s=>`<img src="${esc(s)}" alt="">`).join('');
+if(!D.ban.length)document.getElementById('ban').hidden=true;
+const pub=P.filter(d=>out(d.n)).length;
+document.getElementById('stat').innerHTML=`<div><b>${P.length}</b>готових постів</div><div><b>${pub}</b>уже вийшли</div><div><b>${P.length-pub}</b>чекають свого дня</div><div><b>31</b>день у плані</div>`;
+document.getElementById('pr').style.width=Math.round(P.length/31*100)+'%';
+const main=document.getElementById('main');
+function card(d){const w=!out(d.n),dt=when(d.n);
+ if(!d.sl.length)return `<div class="pc th"><div class="im">${esc(d.t)}<span class="bd">${d.n} грудня</span><span class="st">Тема, пост готується</span></div><div class="tx">${DN[dt.getDay()]}</div></div>`;
+ return `<button class="pc" data-n="${d.n}"><div class="im"><img loading="lazy" src="${esc(d.sl[0])}" alt=""><span class="bd">${d.n} грудня</span><span class="st ${w?'wait':''}">${w?'Чекає свого дня':'Вийшов'}</span></div><div class="tx">${esc(title(d))}</div></button>`}
+function plan(){main.innerHTML=`<div class="row">${D.days.map(card).join('')}</div>`}
+function grid(){main.innerHTML=`<div class="grid">${P.slice().reverse().map(d=>`<button data-n="${d.n}" aria-label="${esc(title(d))}"><img loading="lazy" src="${esc(d.sl[0])}" alt=""><span>${d.n}.12</span></button>`).join('')}</div>`}
+function how(){main.innerHTML=`<div class="how"><h2>Як опублікувати пост за 2 хвилини</h2><ol>
+<li>Відкрийте пост дня і збережіть усі слайди: натисніть на слайд і потримайте.</li>
+<li>Натисніть <b>«Скопіювати опис»</b>.</li>
+<li>В Instagram створіть допис, виберіть слайди по порядку і вставте опис.</li>
+<li>Опублікуйте, а за пів години відповідайте на коментарі: так допис показують більшій кількості людей.</li></ol>
+<p class="tip">Пости, які чекають свого дня, вже можна дивитися наперед. Нові дні з'являються тут самі.</p></div>`}
+function show(){for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',b.dataset.v===view);(view==='grid'?grid:view==='how'?how:plan)()}
+function open(n){cur=D.days.find(d=>d.n===n);if(!cur)return;
+ document.getElementById('mt').textContent=title(cur);
+ document.getElementById('mm').textContent=`${n} грудня · ${cur.sl.length} слайдів · ${out(n)?'вийшов':'чекає свого дня'}`;
+ document.getElementById('sl').innerHTML=cur.sl.map(s=>`<img src="${esc(s)}" alt="">`).join('');
+ document.getElementById('cap').innerHTML=rich(cur.cap);
+ document.getElementById('cp').textContent='Скопіювати опис';
+ document.getElementById('ov').hidden=false;document.getElementById('x').focus()}
+const close=()=>{document.getElementById('ov').hidden=true};
+const step=k=>{const s=document.getElementById('sl');s.scrollBy({left:k*s.clientWidth*.8,behavior:'smooth'})};
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;history.replaceState(null,'','#'+view);show()});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)open(+b.dataset.n)});
+document.getElementById('x').onclick=close;
+document.getElementById('ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.getElementById('pv').onclick=()=>step(-1);document.getElementById('nx').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(document.getElementById('ov').hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+document.getElementById('cp').onclick=async()=>{const b=document.getElementById('cp'),t=plain(cur.cap);try{await navigator.clipboard.writeText(t);b.textContent='Скопійовано ❤'}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('cap'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Текст виділено, скопіюйте'}};
+addEventListener('hashchange',()=>{view=(location.hash||'#plan').slice(1);show()});
+show();
+}
+</script>
+</body></html>
