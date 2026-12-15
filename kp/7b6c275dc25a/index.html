@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Контент-план · @makeup_yuliabogach</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f7f1f2;--ink:#1c1416;--mut:#7a6a6e;--line:#eee2e4;--acc:#8E1B3A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.ban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:min(30vh,230px);overflow:hidden;background:var(--soft)}
+.ban img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:640px){.ban img:nth-child(n+4){display:none}}
+.hd{padding-block:20px 4px}
+.hd small{color:var(--acc);font-weight:700;letter-spacing:.02em}
+.hd h1{margin:4px 0 0;font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.08}
+.hd h1 i{font-family:"Playfair Display",serif;font-weight:500;color:var(--acc)}
+.hd p{margin:8px 0 0;color:var(--mut);max-width:60ch}
+.stat{display:flex;gap:22px;flex-wrap:wrap;color:var(--mut);font-size:14px;padding-top:12px}
+.stat b{color:var(--ink);font-size:22px;display:block;line-height:1.1}
+.bar{height:8px;background:var(--soft);border-radius:99px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-block:16px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding-bottom:40px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
+.pc:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.im{position:relative;aspect-ratio:4/5;background:var(--soft)}
+.im img{width:100%;height:100%;object-fit:cover;display:block}
+.bd{position:absolute;top:8px;left:8px;background:#fff;color:#1c1416;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
+.st{position:absolute;bottom:8px;left:8px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;color:#fff;background:#2f8f4e}
+.st.wait{background:var(--acc)}
+.tx{padding:10px 12px 12px;font-size:13px;line-height:1.35;font-weight:600}
+.th .im{display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;font-size:14px;font-weight:600;color:var(--ink);background:var(--soft);border-bottom:2px dashed var(--line)}
+.th .st{background:#9a8a8e}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:620px;margin:0 auto 40px}
+.grid button{padding:0;border:0;aspect-ratio:4/5;background:var(--soft);position:relative}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid span{position:absolute;top:6px;left:6px;background:#fff;color:#1c1416;font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px}
+.how{background:var(--soft);border-radius:16px;padding:16px 18px;margin-bottom:40px;max-width:70ch}
+.how h2{margin:0 0 8px;font-size:18px}
+.how ol{margin:0;padding-left:20px}
+.ov{position:fixed;inset:0;background:rgba(10,6,8,.72);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sh{background:#fff;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px max(16px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:800px){.ov{align-items:center}.sh{border-radius:20px}}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.top h3{margin:0;font-size:18px;line-height:1.3}
+.top small{color:var(--mut);display:block;margin-top:4px}
+.x{border:0;background:var(--soft);border-radius:999px;width:44px;height:44px;font-size:20px;flex:none}
+.sl{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px 0;padding-bottom:6px}
+.sl img{flex:none;width:min(78%,340px);aspect-ratio:4/5;object-fit:cover;border-radius:12px;scroll-snap-align:center;background:var(--soft)}
+.nav{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.nav button,.cp{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:0 18px;font-weight:600}
+.cp{background:var(--acc);border-color:var(--acc);color:#fff}
+.cap{white-space:pre-wrap;font-size:15px;background:var(--soft);border-radius:14px;padding:14px;margin-top:10px}
+.tip{font-size:13px;color:var(--mut);margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="ban" id="ban"></div>
+<div class="w">
+<header class="hd"><small id="lb"></small><h1>Мій контент-план <i>на грудень</i></h1>
+<p>Ваші готові каруселі з контент-адвенту: що вже вийшло, що чекає свого дня і які теми далі. Натисніть на пост, щоб побачити всі слайди й скопіювати опис.</p>
+<div class="stat" id="stat"></div><div class="bar"><i id="pr"></i></div></header>
+<nav class="tabs" id="tabs">
+<button data-v="plan" aria-pressed="true">Пости по днях</button>
+<button data-v="grid" aria-pressed="false">Сітка профілю</button>
+<button data-v="how" aria-pressed="false">Як публікувати</button>
+</nav>
+</div>
+<main class="w" id="main"></main>
+<div class="ov" id="ov" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="top"><div><h3 id="mt"></h3><small id="mm"></small></div><button class="x" id="x" aria-label="Закрити">×</button></div>
+<div class="sl" id="sl"></div>
+<div class="nav"><button id="pv">← Назад</button><button id="nx">Далі →</button></div>
+<button class="cp" id="cp">Скопіювати опис</button>
+<p class="tip">Щоб зберегти слайд, натисніть на нього і потримайте.</p>
+<div class="cap" id="cap"></div>
+</div></div>
+<script type="application/json" id="data">{"label": "@makeup_yuliabogach", "acc": "#8E1B3A", "ban": ["s/b0.jpg", "s/b1.jpg", "s/b2.jpg", "s/b3.jpg", "s/b4.jpg"], "days": [{"n": 1, "t": "Чому тональний скочується вже до обіду?", "sl": ["s/d1_1.jpg", "s/d1_2.jpg", "s/d1_3.jpg", "s/d1_4.jpg", "s/d1_5.jpg", "s/d1_6.jpg", "s/d1_7.jpg"], "cap": "<b>Чому тональний скочується вже до обіду?<\/b>\n\nТональний лягає так, як лягає все, що під ним. <b>Гарний макіяж починається з догляду<\/b>, а не з дорогого засобу.\n\nЧасто чую: <i>«Я купила дорогий тональний, а він усе одно скочується»<\/i>. Справа рідко в ціні. Заважає те, що під тоном: жирний крем, забагато шарів або засоби, які між собою не дружать.\n\nМої 3 кроки перед тоном:\n1. Легкий крем, і дати йому вбратися кілька хвилин.\n2. Праймер там, де тон зникає першим.\n3. Тональний тонким шаром, потроху.\n\nПудрою закріплюйте тільки Т-зону і під очима, тоді обличчя залишиться живим, без ефекту маски.\n\nНа курсі <b>«Макіяж для себе»<\/b> я вчу робити щоденний макіяж своїми руками. Напишіть у коментарях слово <b>МАКІЯЖ<\/b>, і я розповім, як усе проходить ❤\n\nмакіяж візажист тональнийкрем доглядзашкірою праймер курсмакіяжу краса"}, {"n": 2, "t": "Щоденний макіяж за 10 хвилин: з чого він складається?", "sl": ["s/d2_1.jpg", "s/d2_2.jpg", "s/d2_3.jpg", "s/d2_4.jpg", "s/d2_5.jpg", "s/d2_6.jpg", "s/d2_7.jpg"], "cap": "<b>Щоденний макіяж за 10 хвилин: з чого він складається?<\/b>\n\nЩоденному макіяжу вистачає кількох кроків, якщо знати які:\n\n1. <b>Легкий крем<\/b>, і дати йому вбратися.\n2. <b>Тон або консилер<\/b> там, де потрібно.\n3. <b>Брови<\/b>: розчесати і заповнити прогалини.\n4. <b>Туш і тонка лінія олівця<\/b> між віями.\n5. <b>Рум&#x27;яна і бальзам<\/b> чи помада у природному відтінку.\n\nЧасто чую: <i>«Без тонального я виглядаю втомленою»<\/i>. Але часто справа в недосипі під очима. Консилер у правильному місці дає більше свіжості, ніж щільний тон на все обличчя.\n\nУсі п&#x27;ять кроків займають до 10 хвилин, коли рука звикла. А звикає вона за тиждень!\n\nНа курсі <b>«Макіяж для себе»<\/b> я вчу робити щоденний макіяж своїми руками. Напишіть у коментарях слово <b>МАКІЯЖ<\/b>, і я розповім, як усе проходить ❤\n\nмакіяж щоденниймакіяж візажист макіяждлясебе краса швидкиймакіяж курсмакіяжу"}, {"n": 3, "t": "Які пензлі справді потрібні для макіяжу вдома?", "sl": ["s/d3_1.jpg", "s/d3_2.jpg", "s/d3_3.jpg", "s/d3_4.jpg", "s/d3_5.jpg", "s/d3_6.jpg", "s/d3_7.jpg"], "cap": "<b>Які пензлі справді потрібні для макіяжу вдома?<\/b>\n\nВеликий набір із 20 пензлів часто лежить у чохлі, а користуєтесь ви двома-трьома. Для дому достатньо:\n\n1. <b>Пензель або спонж для тону.<\/b> Пензель дає щільніше покриття, спонж природніше.\n2. <b>Пухнастий пензель<\/b> для пудри і рум&#x27;ян.\n3. <b>Два пласкі тінні<\/b>: для кольору і для розтушовки.\n4. <b>Скошений пензлик<\/b> для брів і лінії біля вій.\n\nМене часто питають: <i>«А навіщо мені пензлі, якщо можна пальцями?»<\/i> Пальцями зручно для крему. А <b>пудра і тіні пензлем лягають рівніше<\/b> і тримаються довше.\n\nМийте пензлі раз на тиждень і сушіть горизонтально.\n\nНа курсі <b>«Макіяж для себе»<\/b> ми працюємо з вашою косметичкою. Напишіть у коментарях слово <b>МАКІЯЖ<\/b>, і я розповім більше ❤\n\nмакіяж пензлі візажист макіяждлясебе косметичка краса курсмакіяжу"}, {"n": 4, "t": "Як підібрати тональний у тон шкіри?", "sl": ["s/d4_1.jpg", "s/d4_2.jpg", "s/d4_3.jpg", "s/d4_4.jpg", "s/d4_5.jpg", "s/d4_6.jpg", "s/d4_7.jpg"], "cap": "<b>Як підібрати тональний у тон шкіри?<\/b>\n\nНайчастіша помилка: тестувати тональний на долоні чи зап&#x27;ясті. Шкіра там зовсім іншого відтінку.\n\nЯк правильно:\n1. Нанесіть смужку на <b>лінію щелепи<\/b>: правильний відтінок ніби зникає.\n2. Перевірте <b>при денному світлі<\/b>, біля вікна.\n3. Зачекайте 10-15 хвилин: багато засобів темнішають, коли висихають.\n\nЧасто чую: <i>«У магазині був ідеальний, а вдома зовсім інший»<\/i>. Винне магазинне світло.\n\n<b>Підтон<\/b>: зеленуваті вени на зап&#x27;ясті підкажуть теплий підтон, синюваті холодний.\n\nВзимку обирайте зволожувальні формули: матові на сухій шкірі підкреслять лущення. А в міжсезоння можна змішувати два відтінки, світліший і темніший.\n\nНа курсі <b>«Макіяж для себе»<\/b> я допомагаю підібрати тон, підтон і текстуру. Напишіть у коментарях слово <b>МАКІЯЖ<\/b>, і я розповім більше ❤\n\nтональнийкрем макіяж візажист підтон макіяждлясебе краса курсмакіяжу"}, {"n": 5, "t": "Як приховати втому і синці під очима?", "sl": ["s/d5_1.jpg", "s/d5_2.jpg", "s/d5_3.jpg", "s/d5_4.jpg", "s/d5_5.jpg", "s/d5_6.jpg", "s/d5_7.jpg"], "cap": "<b>Як приховати втому і синці під очима? Мій порядок, який працює щоранку<\/b>\n\n1. <b>Зволоження<\/b>: легкий крем або патчі перед макіяжем.\n2. <b>Персиковий коректор<\/b> тільки там, де темніше, вбивати, не розтирати.\n3. <b>Консилер на півтону світліший<\/b> трикутником донизу і трохи пудри.\n\nМені кажуть: <i>«Я вже все пробувала»<\/i>. А проблема майже завжди в неправильному відтінку коректора.\n\nНапишіть у коментарях слово <b>МАКІЯЖ<\/b> і надішліть фото без макіяжу, я підберу ваш відтінок ❤\n\nмакіяж синціпідочима консилер коректор візажист краса порада"}, {"n": 6, "t": "Миколай: що подарувати подрузі, яка любить макіяж?", "sl": ["s/d6_1.jpg", "s/d6_2.jpg", "s/d6_3.jpg", "s/d6_4.jpg", "s/d6_5.jpg", "s/d6_6.jpg", "s/d6_7.jpg"], "cap": "<b>Що подарувати на Миколая подрузі, яка любить макіяж?<\/b>\n\nВідтінки і текстури дуже особисті, тому краще дарувати те, що підходить усім:\n\n1. <b>Пензлі та спонжі<\/b>: служать роками і потрібні кожній.\n2. <b>Догляд перед макіяжем<\/b>: патчі, бальзам, легкий крем.\n3. <b>Сертифікат на макіяж або урок для себе<\/b>: подарунок-досвід.\n\n<i>«А якщо їй не підійде?»<\/i> Сертифікат підходить усім, бо людина сама обирає формат.\n\nНапишіть у коментарях слово <b>МАКІЯЖ<\/b>, і я розповім про сертифікати ❤\n\nмиколай подарунок макіяж візажист сертифікат подруга краса"}, {"n": 7, "t": "Як зробити губи візуально об'ємнішими?", "sl": ["s/d7_1.jpg", "s/d7_2.jpg", "s/d7_3.jpg", "s/d7_4.jpg", "s/d7_5.jpg", "s/d7_6.jpg", "s/d7_7.jpg"], "cap": "<b>Губи візуально об&#x27;ємніші без жодних уколів<\/b>\n\n1. <b>Догляд<\/b>: бальзам на ніч і м&#x27;яко прибрати лусочки зранку.\n2. <b>Олівець<\/b> на міліметр за контуром у центрі губ, без виведення кутів.\n3. <b>Світло в центр<\/b> нижньої губи: світлий відтінок висуває вперед.\n4. <b>Краплю хайлайтера<\/b> на «галочку» над губою.\n\n<i>«У мене тонкі губи»<\/i>. Саме тонким губам ці прийоми дають найбільшу різницю.\n\nНапишіть у коментарях слово <b>МАКІЯЖ<\/b>, і я підкажу ваш відтінок ❤\n\nмакіяж губи візажист помада краса лайфхаки об&#x27;єм"}, {"n": 8, "t": "Брови: чому вони змінюють усе обличчя?", "sl": ["s/d8_1.jpg", "s/d8_2.jpg", "s/d8_3.jpg", "s/d8_4.jpg", "s/d8_5.jpg", "s/d8_6.jpg", "s/d8_7.jpg"], "cap": "<b>Брови: чому вони змінюють усе обличчя?<\/b>\n\nБрови задають вираз обличчя ще до того, як ви щось сказали.\n\n<b>Форма<\/b>: повторюйте свою природну лінію за трьома точками.\n<b>Колір<\/b>: на тон-два світліше за волосся у брюнеток, на тон темніше у блондинок.\n<b>Гель<\/b>: розчесати вгору і зафіксувати, і брови виглядають густішими.\n\nНапишіть у коментарях слово <b>МАКІЯЖ<\/b>, і я підберу форму і відтінок саме вам ❤\n\nброви макіяж візажист обличчя краса догляд лайфхаки"}, {"n": 9, "t": "Помилки в макіяжі, які додають віку", "sl": ["s/d9_1.jpg", "s/d9_2.jpg", "s/d9_3.jpg", "s/d9_4.jpg", "s/d9_5.jpg", "s/d9_6.jpg", "s/d9_7.jpg"], "cap": "<b>Помилки в макіяжі, які додають віку<\/b>\n\n1. <b>Щільний тон<\/b> забивається в зморшки.\n2. <b>Багато пудри<\/b> робить шкіру плоскою, а сяйво молодить.\n3. <b>Темна підводка по нижньому віку<\/b> зменшує очі.\n4. <b>Темні брови і губи<\/b> роблять риси жорсткішими.\n\nКілька маленьких змін роблять обличчя свіжішим ❤\n\nНапишіть у коментарях слово <b>МАКІЯЖ<\/b>\n\nмакіяж візажист помилки антивіковий краса обличчя поради"}, {"n": 10, "t": "Стрілки, які виходять з першого разу", "sl": ["s/d10_1.jpg", "s/d10_2.jpg", "s/d10_3.jpg", "s/d10_4.jpg", "s/d10_5.jpg", "s/d10_6.jpg", "s/d10_7.jpg"], "cap": "<b>Стрілки, які виходять з першого разу<\/b>\n\n1. <b>Точка-орієнтир<\/b> на продовженні нижнього віка.\n2. <b>Короткі штрихи<\/b> від точки до середини віка.\n3. <b>Ватна паличка з міцелярною водою<\/b> для чіткого хвостика.\n\nПри нависанні повіки малюйте з відкритим оком, дивлячись прямо ❤\n\nНапишіть у коментарях слово <b>МАКІЯЖ<\/b>\n\nстрілки макіяж очі візажист підводка лайфхаки краса"}, {"n": 11, "t": "Макіяж для фото: чим він відрізняється від денного?", "sl": ["s/d11_1.jpg", "s/d11_2.jpg", "s/d11_3.jpg", "s/d11_4.jpg", "s/d11_5.jpg", "s/d11_6.jpg", "s/d11_7.jpg"], "cap": "<b>Макіяж для фото: чим він відрізняється від денного?<\/b>\n\n1. <b>Тон без сильного SPF<\/b>, точно в колір шиї.\n2. <b>Скульптурування<\/b> повертає обличчю об&#x27;єм.\n3. <b>Очі і губи<\/b> трохи насиченіші, ніж удень.\n\nУ житті це виглядає як гарний вечірній макіяж, а на фото ви виразніша ❤\n\nНапишіть у коментарях слово <b>МАКІЯЖ<\/b>\n\nмакіяж фото святковиймакіяж візажист новийрік краса фотосесія"}, {"n": 12, "t": "Моя історія: як я стала візажистом", "sl": ["s/d12_1.jpg", "s/d12_2.jpg", "s/d12_3.jpg", "s/d12_4.jpg", "s/d12_5.jpg", "s/d12_6.jpg", "s/d12_7.jpg"], "cap": "<b>«Макіяж псує шкіру». Серйозно?<\/b>\n\nКолись косметика справді була важкою, і звідси цей страх. Але шкіру псує не сам макіяж, а <b>неправильне очищення і невідповідні засоби<\/b>.\n\nТри звички, які рятують шкіру: два етапи вмивання ввечері, легкий тон і чисті пензлі.\n\nКрасивою можна бути не тільки на свята ❤\n\nНапишіть у коментарях слово <b>МАКІЯЖ<\/b>, і я розповім, як навчитися швидкого макіяжу 😉\n\nмакіяж шкіра міф візажист догляд краса жінка"}, {"n": 13, "t": "«Макіяж псує шкіру». Серйозно?", "sl": ["s/d13_1.jpg", "s/d13_2.jpg", "s/d13_3.jpg", "s/d13_4.jpg", "s/d13_5.jpg", "s/d13_6.jpg", "s/d13_7.jpg"], "cap": "<b>Чи потрібен праймер щодня?<\/b>\n\nПраймер вирівнює поверхню шкіри і допомагає тону <b>триматися довше<\/b>. Але щодня він потрібен не кожній.\n\nКоли праймер справді виручає:\n1. <b>Жирна або комбінована шкіра<\/b>, і тон до обіду скочується.\n2. <b>Помітні пори<\/b>, і хочеться рівнішої поверхні.\n3. <b>Довгий день, фотосесія чи свято<\/b>, де макіяж має протриматися до ночі.\n\nКоли можна обійтися без нього: суха або нормальна шкіра і легкий тон на день. Тоді добре зволоження часто працює не гірше за праймер.\n\nЯк обрати свій: для жирної шкіри матувальний, для сухої зволожувальний, для тьмяної з легким сяйвом. Наносьте тонко і тільки туди, де потрібно ❤\n\nБільше праймера не означає довший макіяж, тож бережіть і засіб, і свої хвилини зранку.\n\nНапишіть у коментарях слово <b>МАКІЯЖ<\/b>, і я підкажу, що потрібно саме вашій шкірі 😉\n\nпраймер макіяж візажист шкіра тональний краса стійкість"}, {"n": 14, "t": "Чи потрібен праймер щодня?", "sl": ["s/d14_1.jpg", "s/d14_2.jpg", "s/d14_3.jpg", "s/d14_4.jpg", "s/d14_5.jpg", "s/d14_6.jpg", "s/d14_7.jpg"], "cap": "<b>Корпоратив одразу після роботи: як зібрати вечірній образ за 15 хвилин?<\/b>\n\nДодому заїхати не встигаєте, у сумочці тільки косметичка. Добра новина: <b>перемальовувати все обличчя не потрібно<\/b>.\n\n1. <b>Освіжіть основу.<\/b> Промокніть блиск серветкою, точково перекрийте почервоніння і пройдіться пудрою по Т-зоні. Денний тон стає основою вечірнього.\n2. <b>Акцент на очі.<\/b> Темніші тіні або олівець по лінії вій і ще один шар туші.\n3. <b>Губи і сяйво.<\/b> Яскрава помада і краплина хайлайтера на вилиці. Якщо акцент на губах, очі залиште м&#x27;якшими.\n\nІ ви виглядаєте так, наче готувалися заздалегідь ❤\n\nЯкщо здається, що вечірній макіяж не для вас, бо ви не вмієте, це легко виправити. На курсі «Макіяж для себе» ми розбираємо такі образи на вашій косметичці, щоб ви робили їх самі.\n\nНапишіть у коментарях слово <b>МАКІЯЖ<\/b>, і я розповім про курс 😉\n\nмакіяж корпоратив вечірній образ свята візажист краса"}, {"n": 15, "t": "Макіяж на корпоратив: швидкий вечірній образ", "sl": ["s/d15_1.jpg", "s/d15_2.jpg", "s/d15_3.jpg", "s/d15_4.jpg", "s/d15_5.jpg", "s/d15_6.jpg", "s/d15_7.jpg"], "cap": "<b>Як часто чистити пензлі і чому це важливо?<\/b>\n\nНа пензлях збираються залишки косметики, шкірне сало і пил. <b>Брудні пензлі можуть провокувати висипання<\/b>, а тон лягає плямами.\n\nЯк часто:\n1. <b>Пензлі для тонального і консилера<\/b> бажано щотижня.\n2. <b>Пензлі для пудри і тіней<\/b> приблизно раз на два тижні.\n3. <b>Спонж<\/b> після кожного використання.\n\nЯк мити: теплою водою, ворсом донизу, з м&#x27;яким шампунем або спеціальним засобом. Не замочуйте пензлі повністю, щоб не розм&#x27;як клей.\n\nЯк сушити: горизонтально на краю столу, ворсом униз, без фена ❤\n\nЯкщо здається, що на це немає часу, поставте нагадування на неділю і увімкніть серіал. Звичка стане приємним ритуалом, а шкіра віддячить чистотою.\n\nЗбережіть, щоб не забути, і перешліть подрузі, яка теж місяцями не миє пензлі.\n\nНапишіть у коментарях слово <b>МАКІЯЖ<\/b>, і я розповім, які пензлі справді потрібні 😉\n\nпензлі макіяж догляд шкіра візажист косметичка краса"}, {"n": 16, "t": "Як і як часто чистити пензлі?", "sl": [], "cap": ""}, {"n": 17, "t": "Рум'яна: як нанести, щоб виглядати свіжою?", "sl": [], "cap": ""}, {"n": 18, "t": "Що робити, якщо туш обсипається?", "sl": [], "cap": ""}, {"n": 19, "t": "«Макіяж для себе»: що ви вмієте після курсу?", "sl": [], "cap": ""}, {"n": 20, "t": "Зачіска до святкового образу: що обрати?", "sl": [], "cap": ""}, {"n": 21, "t": "Сяйво шкіри без жирного блиску: хайлайтер правильно", "sl": [], "cap": ""}, {"n": 22, "t": "Макіяж, коли зовсім немає часу", "sl": [], "cap": ""}, {"n": 23, "t": "Макіяж для окулярів: на що звернути увагу?", "sl": [], "cap": ""}, {"n": 24, "t": "Святвечір: ніжний святковий образ", "sl": [], "cap": ""}, {"n": 25, "t": "Різдво: червона помада без страху", "sl": [], "cap": ""}, {"n": 26, "t": "Як за 5 хвилин перейти від денного до вечірнього макіяжу?", "sl": [], "cap": ""}, {"n": 27, "t": "Косметичка на свята: 5 засобів, яких достатньо", "sl": [], "cap": ""}, {"n": 28, "t": "«Макіяж це складно і не для мене». Серйозно?", "sl": [], "cap": ""}, {"n": 29, "t": "Як правильно зняти макіяж після свята?", "sl": [], "cap": ""}, {"n": 30, "t": "Новорічний макіяж, який протримається всю ніч", "sl": [], "cap": ""}, {"n": 31, "t": "Новий рік, новий образ: з чого почати?", "sl": [], "cap": ""}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const NOW=new Date();
+const DN=['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/&lt;(\/?)(b|i|u)&gt;/g,'<$1$2>');
+const plain=s=>{const t=document.createElement('div');t.innerHTML=rich(s);return t.textContent};
+const when=n=>new Date(Date.UTC(2026,11,n,7,0));
+const out=n=>NOW>=when(n);
+const title=d=>{const m=d.cap.match(/<b>([^<]{3,})<\/b>/);return m?m[1]:(d.t||'День '+d.n)};
+const P=D.days.filter(d=>d.sl.length);
+let cur=null,view=(location.hash||'#plan').slice(1);
+document.getElementById('lb').textContent=D.label;
+document.getElementById('ban').innerHTML=D.ban.map(s=>`<img src="${esc(s)}" alt="">`).join('');
+if(!D.ban.length)document.getElementById('ban').hidden=true;
+const pub=P.filter(d=>out(d.n)).length;
+document.getElementById('stat').innerHTML=`<div><b>${P.length}</b>готових постів</div><div><b>${pub}</b>уже вийшли</div><div><b>${P.length-pub}</b>чекають свого дня</div><div><b>31</b>день у плані</div>`;
+document.getElementById('pr').style.width=Math.round(P.length/31*100)+'%';
+const main=document.getElementById('main');
+function card(d){const w=!out(d.n),dt=when(d.n);
+ if(!d.sl.length)return `<div class="pc th"><div class="im">${esc(d.t)}<span class="bd">${d.n} грудня</span><span class="st">Тема, пост готується</span></div><div class="tx">${DN[dt.getDay()]}</div></div>`;
+ return `<button class="pc" data-n="${d.n}"><div class="im"><img loading="lazy" src="${esc(d.sl[0])}" alt=""><span class="bd">${d.n} грудня</span><span class="st ${w?'wait':''}">${w?'Чекає свого дня':'Вийшов'}</span></div><div class="tx">${esc(title(d))}</div></button>`}
+function plan(){main.innerHTML=`<div class="row">${D.days.map(card).join('')}</div>`}
+function grid(){main.innerHTML=`<div class="grid">${P.slice().reverse().map(d=>`<button data-n="${d.n}" aria-label="${esc(title(d))}"><img loading="lazy" src="${esc(d.sl[0])}" alt=""><span>${d.n}.12</span></button>`).join('')}</div>`}
+function how(){main.innerHTML=`<div class="how"><h2>Як опублікувати пост за 2 хвилини</h2><ol>
+<li>Відкрийте пост дня і збережіть усі слайди: натисніть на слайд і потримайте.</li>
+<li>Натисніть <b>«Скопіювати опис»</b>.</li>
+<li>В Instagram створіть допис, виберіть слайди по порядку і вставте опис.</li>
+<li>Опублікуйте, а за пів години відповідайте на коментарі: так допис показують більшій кількості людей.</li></ol>
+<p class="tip">Пости, які чекають свого дня, вже можна дивитися наперед. Нові дні з'являються тут самі.</p></div>`}
+function show(){for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',b.dataset.v===view);(view==='grid'?grid:view==='how'?how:plan)()}
+function open(n){cur=D.days.find(d=>d.n===n);if(!cur)return;
+ document.getElementById('mt').textContent=title(cur);
+ document.getElementById('mm').textContent=`${n} грудня · ${cur.sl.length} слайдів · ${out(n)?'вийшов':'чекає свого дня'}`;
+ document.getElementById('sl').innerHTML=cur.sl.map(s=>`<img src="${esc(s)}" alt="">`).join('');
+ document.getElementById('cap').innerHTML=rich(cur.cap);
+ document.getElementById('cp').textContent='Скопіювати опис';
+ document.getElementById('ov').hidden=false;document.getElementById('x').focus()}
+const close=()=>{document.getElementById('ov').hidden=true};
+const step=k=>{const s=document.getElementById('sl');s.scrollBy({left:k*s.clientWidth*.8,behavior:'smooth'})};
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;history.replaceState(null,'','#'+view);show()});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)open(+b.dataset.n)});
+document.getElementById('x').onclick=close;
+document.getElementById('ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.getElementById('pv').onclick=()=>step(-1);document.getElementById('nx').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(document.getElementById('ov').hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+document.getElementById('cp').onclick=async()=>{const b=document.getElementById('cp'),t=plain(cur.cap);try{await navigator.clipboard.writeText(t);b.textContent='Скопійовано ❤'}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('cap'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Текст виділено, скопіюйте'}};
+addEventListener('hashchange',()=>{view=(location.hash||'#plan').slice(1);show()});
+show();
+}
+</script>
+</body></html>
