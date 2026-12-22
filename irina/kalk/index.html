@@ -1,0 +1,125 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="https://telegram.org/js/telegram-web-app.js"></script><title>Калькулятор долгов Ирины</title>
+<meta name="claude:search" content="Мини-калькулятор финансов Ирины Постовой: человек вводит доход, обязательные расходы и свои кредиты и долги, сразу видит ежемесячный платёж по долгам, остаток или «дыру» и срок закрытия всех долгов. Внизу кнопка забрать три полных калькулятора Ирины. Бело-бордовый стиль с жёлтым акцентом, как финансовая карточка.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, тёплый и честный
+   IDEA финансовая карточка «Включи свет»: цифры загораются по мере ввода
+   PICTURE большая шкала дохода: куда он делится (расходы, долги, остаток или дыра)
+   COLOUR белый, бордо #7a0f2b, жёлтый #ffd21f акцент, зелёный для плюса
+   TYPE Manrope + Playfair Italic для акцента
+   LAYOUT ноутбук: ввод слева, результат справа липкий; телефон: результат-полоса сверху, ввод ниже */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16080d);--ink:light-dark(#1b1013,#f6eef0);--soft:light-dark(#f7f2f3,#24121a);--line:light-dark(#eadfe2,#3a2028);--bor:light-dark(#7a0f2b,#ff5a7f);--yel:#ffd21f;--ok:light-dark(#0f8a4a,#3ddc84);--mut:light-dark(#6b5a5f,#c2aab1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:22px max(5vw,16px,env(safe-area-inset-right,0px)) 50px max(5vw,16px,env(safe-area-inset-left,0px))}
+h1{font:800 clamp(28px,4.4vw,42px)/1.08 Manrope,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h1 i{font:600 italic 1em "Playfair Display",serif;color:var(--bor)}
+.lead{color:var(--mut);margin:0 0 22px;max-width:60ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
+.box{background:var(--soft);border-radius:18px;padding:18px}
+.box h2{font-size:17px;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,select{width:100%;font:16px Manrope,sans-serif;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--bor);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.debt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) 40px;gap:8px;align-items:end;margin-bottom:8px}
+.debt label{margin-top:0}
+.x{height:44px;border:0;border-radius:12px;background:transparent;color:var(--mut);font-size:20px;cursor:pointer}
+.add{margin-top:6px;border:1px dashed var(--bor);color:var(--bor);background:transparent;border-radius:12px;padding:11px 14px;font:700 15px Manrope,sans-serif;cursor:pointer;width:100%}
+.res{position:sticky;top:16px;border:2px solid var(--bor);border-radius:20px;padding:20px}
+.big{font:800 clamp(34px,6vw,48px)/1 Manrope,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.k{color:var(--mut);font-size:14px;margin-top:2px}
+.bar{display:flex;height:22px;border-radius:999px;overflow:hidden;background:var(--line);margin:16px 0 8px}
+.bar span{display:block;height:100%;transition:width .4s}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+.leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:16px 0}
+.stat{background:var(--soft);border-radius:14px;padding:12px}
+.stat .v{font:800 22px Manrope,sans-serif;white-space:nowrap}
+.verdict{border-radius:14px;padding:14px;font-weight:600;margin-bottom:14px}
+.bad{background:color-mix(in srgb,var(--bor) 12%,transparent);color:var(--bor)}
+.good{background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok)}
+.cta{display:block;text-align:center;text-decoration:none;background:var(--bor);color:#fff;font:800 17px Manrope,sans-serif;border-radius:999px;padding:16px 20px;min-height:52px}
+.cta:hover{filter:brightness(1.08)}
+.note{font-size:13.5px;color:var(--mut);margin-top:10px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.res{position:static;order:-1}}
+@media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+</style></head><body>
+<div class="wrap">
+<h1>Включи свет <i>в своих деньгах</i></h1>
+<p class="lead">Впиши доход, расходы и свои долги. За минуту увидишь, сколько реально уходит на кредиты каждый месяц, что остаётся и когда ты выйдешь в плюс. Ниже стоят примерные цифры, просто замени их на свои.</p>
+<div class="grid">
+<div>
+<div class="box">
+<h2>1. Доход и расходы в месяц</h2>
+<div class="row2">
+<div><label for="inc">Доход</label><input id="inc" type="number" inputmode="numeric" value="45000"></div>
+<div><label for="cur">Валюта</label><select id="cur"><option>грн</option><option>€</option><option>$</option><option>zł</option></select></div>
+</div>
+<div class="row2">
+<div><label for="e1">Коммуналка, связь</label><input id="e1" type="number" inputmode="numeric" value="5500"></div>
+<div><label for="e2">Еда</label><input id="e2" type="number" inputmode="numeric" value="12000"></div>
+<div><label for="e3">Дети, проезд</label><input id="e3" type="number" inputmode="numeric" value="6000"></div>
+<div><label for="e4">Всё остальное</label><input id="e4" type="number" inputmode="numeric" value="7000"></div>
+</div>
+</div>
+<div class="box" style="margin-top:14px">
+<h2>2. Кредиты и долги</h2>
+<div id="debts"></div>
+<button class="add" id="add" type="button">+ Добавить кредит или долг</button>
+</div>
+</div>
+<div class="res" aria-live="polite">
+<div class="k">Каждый месяц на долги уходит</div>
+<div class="big" id="pay">0</div>
+<div class="bar" id="bar"></div>
+<div class="leg"><span><b style="background:#c9b8bd"></b>Расходы</span><span><b style="background:var(--bor)"></b>Долги</span><span><b style="background:var(--yel)"></b>Остаток</span></div>
+<div class="stats">
+<div class="stat"><div class="k">Всего долгов</div><div class="v" id="tot">0</div></div>
+<div class="stat"><div class="k">Остаток в месяц</div><div class="v" id="left">0</div></div>
+<div class="stat"><div class="k">Свободна от долгов через</div><div class="v" id="mon">0</div></div>
+</div>
+<div class="verdict" id="ver"></div>
+<a class="cta" id="cta" href="https://t.me/Irynapost_bot?start=kalk_full">Забрать 3 полных калькулятора Ирины</a>
+<p class="note">Полные версии: «Отдать долги», «Накопить на мечту» и «Вся картина на 6 месяцев» с 15 статьями расходов.</p>
+</div>
+</div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const sample=[["Кредит в банке",120000,24],["Кредитка",18000,6],["Долг подруге",10000,5]];
+const box=$('debts');
+function row(n="",s="",m=""){const d=document.createElement('div');d.className='debt';
+d.innerHTML='<div><label>Название</label><input class="dn" value=""></div><div><label>Сумма</label><input class="ds" type="number" inputmode="numeric"></div><div><label>Мес.</label><input class="dm" type="number" inputmode="numeric"></div><button class="x" type="button" aria-label="Удалить">×</button>';
+d.querySelector('.dn').value=n;d.querySelector('.ds').value=s;d.querySelector('.dm').value=m;
+d.querySelector('.x').onclick=()=>{d.remove();calc()};box.appendChild(d)}
+sample.forEach(r=>row(...r));
+$('add').onclick=()=>{row();calc()};
+const num=v=>Math.max(0,parseFloat(v)||0);
+function fmt(v){const c=$('cur').value;return Math.round(v).toLocaleString('ru-RU')+' '+c}
+function plural(n){const a=n%10,b=n%100;return n+' '+(a==1&&b!=11?'месяц':a>=2&&a<=4&&(b<10||b>=20)?'месяца':'месяцев')}
+function calc(){
+const inc=num($('inc').value),exp=['e1','e2','e3','e4'].reduce((s,k)=>s+num($(k).value),0);
+let pay=0,tot=0,mon=0;
+box.querySelectorAll('.debt').forEach(d=>{const s=num(d.querySelector('.ds').value),m=num(d.querySelector('.dm').value);if(s>0){tot+=s;pay+=m>0?s/m:s;mon=Math.max(mon,m||1)}});
+const left=inc-exp-pay;
+$('pay').textContent=fmt(pay);$('tot').textContent=fmt(tot);
+$('left').textContent=(left<0?'−':'')+fmt(Math.abs(left));$('left').style.color=left<0?'var(--bor)':'var(--ok)';
+$('mon').textContent=tot?plural(Math.ceil(mon)):'—';
+const base=Math.max(inc,exp+pay,1),w=v=>(100*v/base).toFixed(1)+'%';
+$('bar').innerHTML='<span style="width:'+w(exp)+';background:#c9b8bd"></span><span style="width:'+w(pay)+';background:var(--bor)"></span><span style="width:'+w(Math.max(left,0))+';background:var(--yel)"></span>';
+const v=$('ver');
+if(left<0){v.className='verdict bad';v.textContent='Дыра '+fmt(-left)+' каждый месяц. Именно столько не хватает, и именно отсюда берутся новые долги. Полный калькулятор покажет, какой платёж можно уменьшить первым.'}
+else if(inc&&left<inc*0.1){v.className='verdict bad';v.textContent='Ты в ноль: остаётся меньше 10% дохода. Любая неожиданная трата снова уведёт в минус. Давай посмотрим, где можно освободить деньги.'}
+else{v.className='verdict good';v.textContent='Остаётся '+fmt(left)+' в месяц. Эти деньги можно направить на досрочное погашение или на подушку. В полном калькуляторе распишешь это по месяцам.'}
+}
+document.addEventListener('input',calc);calc();
+const tg=window.Telegram&&Telegram.WebApp;if(tg){try{tg.ready();tg.expand()}catch(e){}
+$('cta').addEventListener('click',e=>{try{e.preventDefault();tg.openTelegramLink($('cta').href);tg.close()}catch(_){location.href=$('cta').href}})}
+}
+</script>
+</body></html>
