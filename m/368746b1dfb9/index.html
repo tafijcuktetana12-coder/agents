@@ -23,7 +23,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bar{height:8px;background:var(--soft);border-radius:99px;margin-top:12px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;padding-block:16px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs{flex-direction:column;align-items:stretch}.tabs .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}.tabs .small{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600}
+.tabs .big button{border-radius:16px;min-height:62px;font-size:17px;font-weight:800;padding:8px 6px;border:2px solid var(--acc);color:var(--acc)}
+.tabs .small button{font-size:14px;min-height:40px;padding:8px 14px}
+.rl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding-bottom:40px}.rl>div,.sd{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.rl video{width:100%;max-height:520px;border-radius:12px;background:#000;display:block}.sd{margin-bottom:16px}.sd .sl img{height:360px}
 .tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding-bottom:40px}
 .pc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
@@ -68,9 +73,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <p>Все ваши публикации: что уже вышло и что ждёт своего дня. Нажмите на пост, чтобы увидеть все слайды, скопировать описание, текст для рилс и моушн-видео. В агенте посты приходят как и раньше, каждое утро.</p>
 <div class="stat" id="stat"></div><div class="bar"><i id="pr"></i></div></header>
 <nav class="tabs" id="tabs">
-<button data-v="plan" aria-pressed="true">Посты по дням</button>
-<button data-v="grid" aria-pressed="false">Сетка профиля</button>
-<button data-v="how" aria-pressed="false">Как публиковать</button><button data-v="ch" aria-pressed="false" id="tch">Telegram-канал</button>
+<div class="big"><button data-v="plan" aria-pressed="true">📸 Посты</button><button data-v="reels" aria-pressed="false" id="treels">🎬 Рилс</button><button data-v="stories" aria-pressed="false" id="tst">📱 Сторис</button><button data-v="ch" aria-pressed="false" id="tch">✈️ Канал</button></div>
+<div class="small"><button data-v="grid" aria-pressed="false">Сетка профиля</button><button data-v="how" aria-pressed="false">Как публиковать</button></div>
 </nav>
 </div>
 <main class="w" id="main"></main>
@@ -119,8 +123,13 @@ function how(){main.innerHTML=`<div class="how"><h2>Как опубликова�
 <li>Через полчаса ответьте на комментарии: так публикацию покажут большему числу людей.</li></ol>
 <p class="tip">Посты, которые ждут своего дня, уже можно смотреть заранее.</p></div>`}
 function chan(){main.innerHTML=`<div class="how">${(D.ch||[]).map(c=>{const t=new Date(c.date+'T'+c.time+':00+02:00');return `<div style="margin-bottom:22px"><small style="color:var(--mut)">${t.getDate()} ${MON[t.getMonth()]}, ${esc(c.time)} · ${NOW>=t?'вышел':'ждёт'}</small><div class="cap">${rich(c.text)}</div>${c.btn?`<p class="tip">Кнопка под постом: ${esc(c.btn)}</p>`:''}</div>`}).join('')||'<p>Постов в канал пока нет.</p>'}</div>`}
-if(!(D.ch||[]).length)document.getElementById('tch').hidden=true;
-function show(){for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',b.dataset.v===view);(view==='grid'?grid:view==='how'?how:view==='ch'?chan:plan)()}
+
+const RL=P.filter(d=>d.mo||d.scr),ST=P.filter(d=>(d.st||[]).length);
+function reels(){main.innerHTML=RL.length?`<div class="rl">${RL.map(d=>`<div><small style="color:var(--mut)">${esc(dl(d))} · ${out(d)?'вышел':'ждёт'}</small><h3 style="margin:6px 0 10px;font-size:16px">${esc(d.mot||title(d))}</h3>${d.mo?`<video controls playsinline preload="none" poster="${esc(d.sl[0])}" src="${esc(d.mo)}"></video>`:''}${d.moc?`<button class="cp" data-c="${d.n}:moc">Скопировать описание</button><div class="cap">${esc(d.moc)}</div>`:''}${d.scr?`<h4 style="margin:12px 0 4px">Текст для рилс</h4><button class="cp" data-c="${d.n}:scr">Скопировать текст</button><div class="cap">${esc(d.scr)}</div>`:''}</div>`).join('')}</div>`:'<p>Рилс пока нет.</p>'}
+function stories(){main.innerHTML=ST.length?ST.map(d=>`<div class="sd"><small style="color:var(--mut)">${esc(dl(d))} · ${d.st.length}</small><h3 style="margin:6px 0 10px;font-size:16px">${esc(title(d))}</h3><div class="sl">${d.st.map(s=>`<img loading="lazy" src="${esc(s)}" alt="">`).join('')}</div>${d.stc?`<div class="cap">${esc(d.stc)}</div>`:''}<button class="cp" data-n="${d.n}" style="background:#fff;color:var(--acc);border:1px solid var(--acc)">Открыть пост дня</button></div>`).join(''):'<p>Сторис пока нет.</p>'}
+
+main.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;const[n,f]=c.dataset.c.split(':');copy(D.days.find(d=>d.n===+n)[f]||'',c)});
+function show(){for(const b of document.querySelectorAll('#tabs button[data-v]'))b.setAttribute('aria-pressed',b.dataset.v===view);(view==='grid'?grid:view==='how'?how:view==='ch'?chan:view==='reels'?reels:view==='stories'?stories:plan)()}
 function cpBtn(id,txt){return `<button class="cp" data-cp="${id}">${txt}</button>`}
 function open(n){cur=D.days.find(d=>d.n===n);if(!cur)return;
  document.getElementById('mt').textContent=title(cur);
@@ -135,7 +144,7 @@ function open(n){cur=D.days.find(d=>d.n===n);if(!cur)return;
 const close=()=>{document.getElementById('ov').hidden=true;const v=document.querySelector('#mo video');if(v)v.pause()};
 const step=k=>{const s=document.getElementById('sl');s.scrollBy({left:k*s.clientWidth*.8,behavior:'smooth'})};
 async function copy(t,b){try{await navigator.clipboard.writeText(t);b.textContent='Скопировано ❤'}catch(_){b.textContent='Не получилось, выделите текст вручную'}}
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;history.replaceState(null,'','#'+view);show()});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;view=b.dataset.v;history.replaceState(null,'','#'+view);show()});
 main.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)open(+b.dataset.n)});
 document.getElementById('x').onclick=close;
 document.getElementById('ov').addEventListener('click',e=>{if(e.target.id==='ov')close();const c=e.target.closest('[data-cp]');if(c)copy(cur[c.dataset.cp]||'',c)});
