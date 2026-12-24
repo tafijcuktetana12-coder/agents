@@ -76,6 +76,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.55 ui-monospace,Me
 .empty{text-align:center;padding:80px 0;color:var(--red)}.empty span{font-size:60px}.empty p{color:var(--ink);font-size:18px}
 footer{padding-block:24px 40px;color:color-mix(in srgb,var(--ink) 70%,transparent);font-size:14px}
 @media(max-width:700px){.card,.tpl{grid-template-columns:1fr}.pic,.vid{max-width:420px}}
+.vw{position:relative;width:120px}.vw .big{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7));color:#fff;font:700 13px/1.2 Raleway,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 6px 10px;cursor:pointer}
+.vw .big span{font-size:34px;line-height:1;margin-bottom:auto;margin-top:38%;background:var(--red);border-radius:50%;width:52px;height:52px;display:grid;place-content:center;padding-left:4px}
+.wcbig{display:inline-block;margin:0 0 10px;font:700 14px Raleway,sans-serif;color:var(--red);background:none;border:2px solid var(--red);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+#vm{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:50;display:flex;align-items:center;justify-content:center;padding:calc(54px + env(safe-area-inset-top,0px)) 8px calc(12px + env(safe-area-inset-bottom,0px))}
+#vm[hidden]{display:none}
+#vm video{width:auto;height:100%;max-width:100%;border-radius:12px;background:#000}
+#vmx{position:absolute;right:10px;top:calc(8px + env(safe-area-inset-top,0px));width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#111;font-size:26px;cursor:pointer}
+#vmt{position:absolute;left:16px;top:calc(18px + env(safe-area-inset-top,0px));color:#fff;font:700 15px Raleway,sans-serif}
 </style>
 <header><div class="wrap">
 <h1>Святковий контент <i>під контролем</i></h1>
@@ -1586,6 +1594,7 @@ Clean light-grey seamless studio background, soft diffused lighting, gentle shad
 </main>
 <div class="flag" id="flag" role="status"><button type="button" aria-label="Закрити" id="flagx">×</button><b>🎄 Новорічна знижка до 31 грудня</b><span id="flagt"></span><br><a id="flaga" target="_blank" rel="noopener"></a></div>
 <footer class="wrap">Святковий пакет Тетяни Тафійчук · «Святковий контент під контролем»</footer>
+<div id="vm" hidden><span id="vmt">Відеоурок</span><button id="vmx" aria-label="Закрити">✕</button><video id="vmv" controls playsinline></video></div>
 <script>{
 const tabs=[...document.querySelectorAll('.tab')];
 function show(id,push){const b=document.querySelector('.tab[data-p="'+id+'"]');if(b)b.scrollIntoView({inline:'center',block:'nearest'});tabs.forEach(t=>{const on=t.dataset.p===id;t.setAttribute('aria-selected',on);document.getElementById(t.dataset.p).hidden=!on});if(push)history.replaceState(null,'','#'+id)}
@@ -1601,5 +1610,14 @@ const el=document.getElementById(b.dataset.t);const t=el.textContent;
 try{await navigator.clipboard.writeText(t);b.textContent='Скопійовано ✓';b.classList.add('ok')}
 catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Виділено, натисніть «Копіювати»'}
 setTimeout(()=>{b.textContent='Скопіювати промпт';b.classList.remove('ok')},2500)}));
+const vm=document.getElementById('vm'),vmv=document.getElementById('vmv');
+function vopen(src,poster){vmv.src=src;if(poster)vmv.poster=poster;vm.hidden=false;document.body.style.overflow='hidden';const p=vmv.play();if(p&&p.catch)p.catch(()=>{})}
+function vclose(){vmv.pause();vmv.removeAttribute('src');vmv.load();vm.hidden=true;document.body.style.overflow=''}
+document.getElementById('vmx').onclick=vclose;vm.addEventListener('click',e=>{if(e.target===vm)vclose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!vm.hidden)vclose()});
+document.querySelectorAll('.wc > video').forEach(v=>{const w=document.createElement('div');w.className='vw';v.parentNode.insertBefore(w,v);w.appendChild(v);
+const b=document.createElement('button');b.className='big';b.type='button';b.innerHTML='<span>▶</span>Дивитися великим';w.appendChild(b);
+const src=v.getAttribute('src'),po=v.getAttribute('poster');b.onclick=()=>vopen(src,po);
+const t=w.nextElementSibling;if(t){const bb=document.createElement('button');bb.type='button';bb.className='wcbig';bb.textContent='▶ Дивитися урок на весь екран';bb.onclick=()=>vopen(src,po);t.insertBefore(bb,t.firstChild)}});
 }</script>
 </html>
