@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пробно · нові каруселі</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f7f1f2;--ink:#1c1416;--mut:#7a6a6e;--line:#eee2e4;--acc:#E3101F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.ban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:min(30vh,230px);overflow:hidden;background:var(--soft)}
+.ban img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:640px){.ban img:nth-child(n+4){display:none}}
+.hd{padding-block:20px 4px}
+.hd small{color:var(--acc);font-weight:700;letter-spacing:.02em}
+.hd h1{margin:4px 0 0;font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.08}
+.hd h1 i{font-family:"Playfair Display",serif;font-weight:500;color:var(--acc)}
+.hd p{margin:8px 0 0;color:var(--mut);max-width:60ch}
+.stat{display:flex;gap:22px;flex-wrap:wrap;color:var(--mut);font-size:14px;padding-top:12px}
+.stat b{color:var(--ink);font-size:22px;display:block;line-height:1.1}
+.bar{height:8px;background:var(--soft);border-radius:99px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-block:16px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding-bottom:40px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
+.pc:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.im{position:relative;aspect-ratio:4/5;background:var(--soft)}
+.im img{width:100%;height:100%;object-fit:cover;display:block}
+.bd{position:absolute;top:8px;left:8px;background:#fff;color:#1c1416;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
+.st{position:absolute;bottom:8px;left:8px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;color:#fff;background:#2f8f4e}
+.st.wait{background:var(--acc)}
+.tx{padding:10px 12px 12px;font-size:13px;line-height:1.35;font-weight:600}
+.th .im{display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;font-size:14px;font-weight:600;color:var(--ink);background:var(--soft);border-bottom:2px dashed var(--line)}
+.th .st{background:#9a8a8e}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:620px;margin:0 auto 40px}
+.grid button{padding:0;border:0;aspect-ratio:4/5;background:var(--soft);position:relative}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid span{position:absolute;top:6px;left:6px;background:#fff;color:#1c1416;font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px}
+.how{background:var(--soft);border-radius:16px;padding:16px 18px;margin-bottom:40px;max-width:70ch}
+.how h2{margin:0 0 8px;font-size:18px}
+.how ol{margin:0;padding-left:20px}
+.ov{position:fixed;inset:0;background:rgba(10,6,8,.72);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sh{background:#fff;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px max(16px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:800px){.ov{align-items:center}.sh{border-radius:20px}}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.top h3{margin:0;font-size:18px;line-height:1.3}
+.top small{color:var(--mut);display:block;margin-top:4px}
+.x{border:0;background:var(--soft);border-radius:999px;width:44px;height:44px;font-size:20px;flex:none}
+.sl{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px 0;padding-bottom:6px}
+.sl img{flex:none;width:min(78%,340px);aspect-ratio:4/5;object-fit:cover;border-radius:12px;scroll-snap-align:center;background:var(--soft)}
+.nav{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.nav button,.cp{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:0 18px;font-weight:600}
+.cp{background:var(--acc);border-color:var(--acc);color:#fff}
+.cap{white-space:pre-wrap;font-size:15px;background:var(--soft);border-radius:14px;padding:14px;margin-top:10px}
+.tip{font-size:13px;color:var(--mut);margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="ban" id="ban"></div>
+<div class="w">
+<header class="hd"><small id="lb"></small><h1>Мій контент-план <i>на грудень</i></h1>
+<p>Пробно: нові короткі каруселі, ще не опубліковані. Дати поки умовні. Натисніть на пост, щоб побачити всі слайди й скопіювати опис.</p>
+<div class="stat" id="stat"></div><div class="bar"><i id="pr"></i></div></header>
+<nav class="tabs" id="tabs">
+<button data-v="plan" aria-pressed="true">Пости по днях</button>
+<button data-v="grid" aria-pressed="false">Сітка профілю</button>
+<button data-v="how" aria-pressed="false">Як публікувати</button>
+</nav>
+</div>
+<main class="w" id="main"></main>
+<div class="ov" id="ov" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="top"><div><h3 id="mt"></h3><small id="mm"></small></div><button class="x" id="x" aria-label="Закрити">×</button></div>
+<div class="sl" id="sl"></div>
+<div class="nav"><button id="pv">← Назад</button><button id="nx">Далі →</button></div>
+<button class="cp" id="cp">Скопіювати опис</button>
+<p class="tip">Щоб зберегти слайд, натисніть на нього і потримайте.</p>
+<div class="cap" id="cap"></div>
+</div></div>
+<script type="application/json" id="data">{"label": "@online_school_tatiana · проба", "acc": "#E3101F", "ban": [], "days": [{"n": 1, "t": "Ці 3 речі за вас тепер робить ТГ-бот", "sl": ["s/0_1.jpg", "s/0_2.jpg", "s/0_3.jpg"], "cap": "Друзі, є 3 речі в контенті, які ТГ-бот уже робить за вас 😉\nКаруселі: тема, текст вашими словами і слайди. Рілс: сире відео, а назад з субтитрами і без пауз. Планер: план дня з галочками і розбір вашого Instagram за ніком\nЗабирайте ТГ-бот і віддайте йому рутину: напишіть у коментарях слово БОТ, і я надішлю посилання в директ ❤\nЗберігайте, щоб не загубити", "ts": 1798624800.0, "dl": "30 грудня · 12:00", "ds": "30.12"}, {"n": 2, "t": "Я знайшла спосіб, як у 2027 не гадати, скільки я заробила за місяць", "sl": ["s/15_1.jpg", "s/15_2.jpg", "s/15_3.jpg"], "cap": "Друзі, скажіть чесно, ви можете зараз назвати суму, яку заробили минулого місяця?\n\nУ планері для цього є грошовий чек: факт минулого місяця, план мінімум і максимум, кожне джерело доходу окремо і скільки з нього вже прийшло. Одна сторінка, і все перед очима\n\nНапишіть у коментарях слово ПЛАНЕР, і я надішлю посилання в директ ❤", "ts": 1798646400.0, "dl": "30 грудня · 18:00", "ds": "30.12"}, {"n": 3, "t": "Тепер він монтує рілс замість вас", "sl": ["s/1_1.jpg", "s/1_2.jpg"], "cap": "Друзі, ви тільки знімаєте, а монтаж бере на себе ТГ-бот 😉\nВін вирізає паузи, ставить субтитри по словах і робить звук чистим. Шаблонів аж 14, є з чого вибрати\nПишіть у коментарях слово ВІДЕО, вишлю посилання в директ ❤", "ts": 1798711200.0, "dl": "31 грудня · 12:00", "ds": "31.12"}, {"n": 4, "t": "5 причин, чому грошовий план злітає вже в лютому", "sl": ["s/16_1.jpg", "s/16_2.jpg", "s/16_3.jpg"], "cap": "Дивіться, план на рік пишуть майже всі, а в лютому про нього вже ніхто не згадує\n\nЯ виписала 5 причин, через які так стається, і вони висять у планері перед очима. Перевірте себе на другому слайді\n\nХочете планер? Напишіть у коментарях ПЛАНЕР ❤", "ts": 1798732800.0, "dl": "31 грудня · 18:00", "ds": "31.12"}, {"n": 5, "t": "5 тем для каруселей на січень", "sl": ["s/2_1.jpg", "s/2_2.jpg", "s/2_3.jpg"], "cap": "Друзі, ловіть 5 тем для каруселей на січень 😉\n1. Мої правила на цей рік: що я більше не роблю в роботі\n2. Як я працюю з клієнтом від першого повідомлення до результату\n3. 3 питання, які мені ставлять найчастіше, і чесні відповіді\n4. Що змінилось у мене за рік: до і після\n5. Помилка, яку я найчастіше бачу в клієнтів\nА 7 тем саме під вашу нішу підбере ТГ-бот. Пишіть у коментарях слово БОТ ❤\nЗберігайте, щоб не загубити", "ts": 1798797600.0, "dl": "1 січня · 12:00", "ds": "1.01"}, {"n": 6, "t": "Якщо у вас кілька джерел доходу, запишіть їх ось так", "sl": ["s/17_1.jpg", "s/17_2.jpg", "s/17_3.jpg"], "cap": "Консультації, курс, підробіток, пенсія. Коли все змішується в одну суму, незрозуміло, що працює\n\nЗапишіть кожне джерело окремо: скільки плануєте і скільки прийшло. В кінці місяця одразу видно, куди варто докласти більше сил\n\nЗберігайте, щоб не загубити, і пишіть ПЛАНЕР у коментарях ❤", "ts": 1798819200.0, "dl": "1 січня · 18:00", "ds": "1.01"}, {"n": 7, "t": "Ви самі робите свої рілс нудними", "sl": ["s/3_1.jpg", "s/3_2.jpg", "s/3_3.jpg"], "cap": "Друзі, перевірте свої рілс на ці 3 помилки 😉\nПаузи і «еее» на початку, відео без субтитрів, тихий чи брудний звук. Через них рілс гортають далі\nТГ-бот вирізає паузи, ставить субтитри по словах і чистить звук, а слово чи стиль ви виправляєте одразу\nПишіть у коментарях слово ВІДЕО ❤", "ts": 1798884000.0, "dl": "2 січня · 12:00", "ds": "2.01"}, {"n": 8, "t": "Перестаньте економити на каві, щоб більше заробляти", "sl": ["s/18_1.jpg", "s/18_2.jpg", "s/18_3.jpg"], "cap": "Чесно, кава тут ні до чого 😉\n\nРаз на тиждень відкрийте свій план, впишіть, скільки вже прийшло, і поставте собі одне питання: що ще я можу зробити для своєї цілі? А якщо все добре, плануйте відпочинок\n\nЛовіть планер: напишіть у коментарях ПЛАНЕР ❤", "ts": 1798905600.0, "dl": "2 січня · 18:00", "ds": "2.01"}, {"n": 9, "t": "Як зробити таку карусель за 3 хвилини", "sl": ["s/4_1.jpg", "s/4_2.jpg"], "cap": "Друзі, показую, як зробити таку карусель за 3 хвилини 😉\nТема, текст вашими словами і дизайн в одному місці, а свою обкладинку ви бачите в усіх дизайнах і міняєте одним дотиком\nПишіть у коментарях слово БОТ, вишлю посилання в директ ❤", "ts": 1798970400.0, "dl": "3 січня · 12:00", "ds": "3.01"}, {"n": 10, "t": "Секретний пункт у грошовому плані, про який забувають майже всі", "sl": ["s/19_1.jpg", "s/19_2.jpg", "s/19_3.jpg"], "cap": "Це список бажань. Те, чого ви хочете саме для себе\n\nПеренесіть одне бажання у фінансові цілі на цей місяць. Не знаєте, чого хочете? Почніть з першої покупки для себе, наприклад червоного шкіряного гаманця 😉\n\nГроші приходять на бажання. Чим більше ви собі дозволяєте, тим більше отримуєте\n\nНапишіть ПЛАНЕР у коментарях, і я надішлю посилання ❤", "ts": 1798992000.0, "dl": "3 січня · 18:00", "ds": "3.01"}, {"n": 11, "t": "Про цей планер мало хто знає", "sl": ["s/5_1.jpg", "s/5_2.jpg", "s/5_3.jpg"], "cap": "Друзі, про цей планер поки мало хто знає 😉\nУ ньому план дня з галочками для Instagram, TikTok, Threads і Telegram, розбір вашого Instagram і конкурентів за ніком і відсоток виконаного за день і тиждень. Чесно, коли бачите свої галочки, руки вже не опускаються\nПланер живе в ТГ-боті @content_tatiana_bot. Пишіть у коментарях слово ПЛАНЕР ❤", "ts": 1799056800.0, "dl": "4 січня · 12:00", "ds": "4.01"}, {"n": 12, "t": "Найшвидший спосіб звільнити голову для заробітку за 10 хвилин", "sl": ["s/20_1.jpg", "s/20_2.jpg", "s/20_3.jpg"], "cap": "Незакінчені справи тихо забирають увагу, навіть коли ми про них не думаємо\n\nПоставте таймер на 10 хвилин і випишіть усе, що висить у голові. Кожну справу закрийте, делегуйте, поставте на дату або відпустіть. Кожна закрита справа повертає вам сили ❤\n\nНапишіть у коментарях ПЛАНЕР", "ts": 1799078400.0, "dl": "4 січня · 18:00", "ds": "4.01"}, {"n": 13, "t": "Ви самі робите каруселі однаковими", "sl": ["s/6_1.jpg", "s/6_2.jpg"], "cap": "Друзі, коли ви пишете ChatGPT просто «зроби карусель», виходять однакові пости з жовтим фільтром 😉\nТГ-бот пише вашими словами і у вашому стилі, а дизайн ви обираєте самі\nПишіть у коментарях слово БОТ ❤", "ts": 1799143200.0, "dl": "5 січня · 12:00", "ds": "5.01"}, {"n": 14, "t": "Як поставити ціль на 2027 і не забути про неї вже в січні", "sl": ["s/21_1.jpg", "s/21_2.jpg", "s/21_3.jpg"], "cap": "Одна головна ціль, наприклад запуск курсу, і маленькі кроки до неї\n\nЩодня беріть один крок у план на сьогодні, а раз на тиждень дивіться, скільки вже позаду. Ціль, яку ви бачите щодня, не губиться під святами і справами\n\nВпишіть свою ціль у планер: слово ПЛАНЕР у коментарях ❤", "ts": 1799164800.0, "dl": "5 січня · 18:00", "ds": "5.01"}, {"n": 15, "t": "Цей ТГ-бот за ніком покаже, які пости залетіли", "sl": ["s/7_1.jpg", "s/7_2.jpg", "s/7_3.jpg"], "cap": "Друзі, ви пишете тільки свій нік, а ТГ-бот показує, які пости залетіли і чому 😉\nПідписники, активність, скільки постів на тиждень і підказки, що робити далі. Те саме можна подивитися в конкурентів\nДивіться, теми для нових постів ховаються в тому, що у вас уже спрацювало. Пишіть у коментарях слово ПЛАНЕР ❤", "ts": 1799229600.0, "dl": "6 січня · 12:00", "ds": "6.01"}, {"n": 16, "t": "Помилка, через яку ви не знаєте, скільки заробили за рік", "sl": ["s/22_1.jpg", "s/22_2.jpg", "s/22_3.jpg"], "cap": "Ми пам&#x27;ятаємо, скільки витратили на свята, а скільки заробили в березні, вже ні\n\nЗаписуйте факт щомісяця і поруч план на наступний. Досягли, ставите наступну ціль. Не досягли, переносите і трохи підвищуєте. Через рік у вас буде 12 цифр, і ви побачите свій ріст на власні очі\n\nНапишіть у коментарях ПЛАНЕР ❤", "ts": 1799251200.0, "dl": "6 січня · 18:00", "ds": "6.01"}, {"n": 17, "t": "Секретний спосіб знайти тему", "sl": ["s/8_1.jpg", "s/8_2.jpg"], "cap": "Друзі, ловіть секретний спосіб знайти тему, яка залетить 😉\nТГ-бот шукає в інтернеті, що зараз обговорюють саме у вашій ніші, і одразу пише карусель за цією темою\nПишіть у коментарях слово БОТ ❤", "ts": 1799316000.0, "dl": "7 січня · 12:00", "ds": "7.01"}, {"n": 18, "t": "Якщо у вас є борг, запишіть його в план ось так", "sl": ["s/23_1.jpg", "s/23_2.jpg", "s/23_3.jpg"], "cap": "Без паніки і без сорому\n\nВпишіть борг окремою фінансовою ціллю з сумою, поруч план доходу, а щотижня дивіться, скільки прийшло, і відкладайте частину на борг. Закрили, викреслюєте і ставите наступну ціль\n\nКоли борг записаний цифрою, з ним уже можна працювати. Напишіть ПЛАНЕР у коментарях ❤", "ts": 1799337600.0, "dl": "7 січня · 18:00", "ds": "7.01"}, {"n": 19, "t": "Схема, як з поста в Telegram зробити карусель", "sl": ["s/9_1.jpg", "s/9_2.jpg", "s/9_3.jpg"], "cap": "Друзі, ваш пост у Telegram уже готова карусель 😉\n1. Відкрийте ТГ-бот і оберіть «Слайди каруселі з мого тексту»\n2. Вставте свій пост\n3. Оберіть дизайн\nТе саме працює зі статтею: просто надішліть посилання. Пишіть у коментарях слово БОТ ❤\nЗберігайте, щоб не загубити", "ts": 1799402400.0, "dl": "8 січня · 12:00", "ds": "8.01"}, {"n": 20, "t": "Мої 4 правила грошового плану на 2027", "sl": ["s/24_1.jpg", "s/24_2.jpg", "s/24_3.jpg"], "cap": "Сума плану завжди трохи завищена. Аналіз раз на тиждень або частіше. Ціль досягнута, ставлю наступну, не досягнута, переношу і трохи підвищую. Перед плануванням виписую незакінчені справи і список бажань\n\nСтратегія може мінятись: акції, свята, Новий рік. І це нормально\n\nЗберігайте і пишіть ПЛАНЕР у коментарях ❤", "ts": 1799424000.0, "dl": "8 січня · 18:00", "ds": "8.01"}, {"n": 21, "t": "3 речі в контенті, які можна не робити руками", "sl": ["s/10_1.jpg", "s/10_2.jpg", "s/10_3.jpg"], "cap": "Друзі, є 3 речі в контенті, які можна більше не робити руками 😉\nПридумувати теми і верстати слайди, вирізати паузи і ставити субтитри, тримати в голові, що постити сьогодні. А собі лишіть найважливіше: зйомку і спілкування з людьми\nЛовіть ТГ-бот і звільніть собі час: напишіть у коментарях слово БОТ ❤", "ts": 1799488800.0, "dl": "9 січня · 12:00", "ds": "9.01"}, {"n": 22, "t": "Формула продаючого заголовка", "sl": ["s/25_1.jpg", "s/25_2.jpg", "s/25_3.jpg"], "cap": "Друзі, ловіть формулу заголовка, на якому зупиняються 😉\nГачок + користь + конкретна деталь. Наприклад: «Я знайшла спосіб робити карусель за 3 хвилини»\nГачки для старту:\n1. Я знайшла спосіб… (відкриття)\n2. Секретні… (те, про що мовчать)\n3. Заборонені… (чого не можна робити)\n4. Що я роблю, щоб… (ваш особистий спосіб)\n5. Якби я хотіла… (порада від себе)\n6. Найшвидший спосіб… (швидкість)\n7. Мої правила… (ваші принципи)\nЧого уникати: загальних слів на кшталт «секрети успіху», питань, на які хочеться відповісти «ні», і цифр, яких у вас немає\nСкладіть собі контент-план за цією формулою: пишіть у коментарях слово БОТ, і ТГ-бот підбере 7 тем під вашу нішу ❤\nЗберігайте, щоб не загубити", "ts": 1799510400.0, "dl": "9 січня · 18:00", "ds": "9.01"}, {"n": 23, "t": "Перестаньте гадати, чому чужий пост залетів", "sl": ["s/11_1.jpg", "s/11_2.jpg", "s/11_3.jpg"], "cap": "Друзі, перестаньте гадати, чому чужий пост залетів 😉\nНадішліть посилання, і ТГ-бот розбере, чим він зупиняє, чому його дочитують, яку дію просить, і дасть 3 теми під вашу нішу з тим самим прийомом. Ви берете прийом, а пост пишете свій\nПишіть у коментарях слово ПЛАНЕР ❤", "ts": 1799575200.0, "dl": "10 січня · 12:00", "ds": "10.01"}, {"n": 24, "t": "Одна причина, через яку ваші каруселі набирають мало переглядів", "sl": ["s/26_1.jpg", "s/26_2.jpg", "s/26_3.jpg"], "cap": "Друзі, чесно, я весь грудень дивлюся на каруселі експертів і бачу одну причину маленьких переглядів 😉\nУсі кинулися робити контент через ChatGPT і Claude. Але коли Claude не налаштований і не має потрібного скіла, одна думка розтягується на 8-10 слайдів, по одному-два речення на слайді. Людина гортає, гортає і йде, не дочитавши\nА тепер останній секрет. Спробуйте наступного тижня формулу поста, який дочитують:\n1. Заголовок, на якому зупиняються\n2. Тригер: чому це про вас\n3. Користь\n4. Відкриття, якого людина не чекала\n5. Цінність, яку хочеться зберегти\n6. Кодове слово через ManyChat\nПоекспериментуйте, поспостерігайте за дочитуваннями і збереженнями, і ви побачите різницю. Ця формула допоможе вивести вас у плюс\nА пост за цією формулою вашими словами напише ТГ-бот: пишіть у коментарях слово БОТ ❤", "ts": 1799596800.0, "dl": "10 січня · 18:00", "ds": "10.01"}, {"n": 25, "t": "Ваша карусель може стати рілсом", "sl": ["s/12_1.jpg", "s/12_2.jpg"], "cap": "Друзі, ваша карусель може стати рілсом 😉\nТГ-бот оживляє слайди у відео, і з одного поста ви отримуєте два формати\nПишіть у коментарях слово ВІДЕО ❤", "ts": 1799661600.0, "dl": "11 січня · 12:00", "ds": "11.01"}, {"n": 26, "t": "Розкажіть про себе голосовим", "sl": ["s/13_1.jpg", "s/13_2.jpg"], "cap": "Друзі, розкажіть про себе голосовим, і ТГ-бот запам&#x27;ятає, хто ви і як говорите 😉\nТексти після цього звучать вашими словами\nПишіть у коментарях слово БОТ ❤", "ts": 1799748000.0, "dl": "12 січня · 12:00", "ds": "12.01"}, {"n": 27, "t": "Чому контент закидають у середині січня?", "sl": ["s/14_1.jpg", "s/14_2.jpg", "s/14_3.jpg"], "cap": "Друзі, у середині січня контент закидають найчастіше 😉\nДопомагає одне: зранку знати, що постити, бачити галочку за кожен крок і дивитися відсоток за тиждень без сварок на себе. Один план дня на всі соцмережі тримає вас у ритмі\nПишіть у коментарях слово ПЛАНЕР ❤", "ts": 1799834400.0, "dl": "13 січня · 12:00", "ds": "13.01"}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const NOW=new Date();
+const DN=['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/&lt;(\/?)(b|i|u)&gt;/g,'<$1$2>');
+const plain=s=>{const t=document.createElement('div');t.innerHTML=rich(s);return t.textContent};
+const when=n=>{const x=D.days.find(z=>z.n===n);return new Date(x.ts*1000)};
+const out=n=>NOW>=when(n);
+const title=d=>{const m=d.cap.match(/<b>([^<]{3,})<\/b>/);return m?m[1]:(d.t||'День '+d.n)};
+const P=D.days.filter(d=>d.sl.length);
+let cur=null,view=(location.hash||'#plan').slice(1);
+document.getElementById('lb').textContent=D.label;
+document.getElementById('ban').innerHTML=D.ban.map(s=>`<img src="${esc(s)}" alt="">`).join('');
+if(!D.ban.length)document.getElementById('ban').hidden=true;
+const pub=P.filter(d=>out(d.n)).length;
+document.getElementById('stat').innerHTML=`<div><b>${P.length}</b>готових постів</div><div><b>${pub}</b>уже вийшли</div><div><b>${P.length-pub}</b>чекають свого дня</div><div><b>27</b>каруселей</div>`;
+document.getElementById('pr').style.width=Math.round(pub/Math.max(1,P.length)*100)+'%';
+const main=document.getElementById('main');
+function card(d){const w=!out(d.n),dt=when(d.n);
+ if(!d.sl.length)return `<div class="pc th"><div class="im">${esc(d.t)}<span class="bd">${d.dl}</span><span class="st">Тема, пост готується</span></div><div class="tx">${DN[dt.getDay()]}</div></div>`;
+ return `<button class="pc" data-n="${d.n}"><div class="im"><img loading="lazy" src="${esc(d.sl[0])}" alt=""><span class="bd">${d.dl}</span><span class="st ${w?'wait':''}">${w?'Чекає свого дня':'Вийшов'}</span></div><div class="tx">${esc(title(d))}</div></button>`}
+function plan(){main.innerHTML=`<div class="row">${D.days.map(card).join('')}</div>`}
+function grid(){main.innerHTML=`<div class="grid">${P.slice().reverse().map(d=>`<button data-n="${d.n}" aria-label="${esc(title(d))}"><img loading="lazy" src="${esc(d.sl[0])}" alt=""><span>${d.ds}</span></button>`).join('')}</div>`}
+function how(){main.innerHTML=`<div class="how"><h2>Як опублікувати пост за 2 хвилини</h2><ol>
+<li>Відкрийте пост дня і збережіть усі слайди: натисніть на слайд і потримайте.</li>
+<li>Натисніть <b>«Скопіювати опис»</b>.</li>
+<li>В Instagram створіть допис, виберіть слайди по порядку і вставте опис.</li>
+<li>Опублікуйте, а за пів години відповідайте на коментарі: так допис показують більшій кількості людей.</li></ol>
+<p class="tip">Пости, які чекають свого дня, вже можна дивитися наперед. Нові дні з'являються тут самі.</p></div>`}
+function show(){for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',b.dataset.v===view);(view==='grid'?grid:view==='how'?how:plan)()}
+function open(n){cur=D.days.find(d=>d.n===n);if(!cur)return;
+ document.getElementById('mt').textContent=title(cur);
+ document.getElementById('mm').textContent=`${cur.dl} · ${cur.sl.length} слайдів · ${out(n)?'вийшов':'чекає свого дня'}`;
+ document.getElementById('sl').innerHTML=cur.sl.map(s=>`<img src="${esc(s)}" alt="">`).join('');
+ document.getElementById('cap').innerHTML=rich(cur.cap);
+ document.getElementById('cp').textContent='Скопіювати опис';
+ document.getElementById('ov').hidden=false;document.getElementById('x').focus()}
+const close=()=>{document.getElementById('ov').hidden=true};
+const step=k=>{const s=document.getElementById('sl');s.scrollBy({left:k*s.clientWidth*.8,behavior:'smooth'})};
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;history.replaceState(null,'','#'+view);show()});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)open(+b.dataset.n)});
+document.getElementById('x').onclick=close;
+document.getElementById('ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.getElementById('pv').onclick=()=>step(-1);document.getElementById('nx').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(document.getElementById('ov').hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+document.getElementById('cp').onclick=async()=>{const b=document.getElementById('cp'),t=plain(cur.cap);try{await navigator.clipboard.writeText(t);b.textContent='Скопійовано ❤'}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('cap'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Текст виділено, скопіюйте'}};
+addEventListener('hashchange',()=>{view=(location.hash||'#plan').slice(1);show()});
+show();
+}
+</script>
+</body></html>
