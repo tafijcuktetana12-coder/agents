@@ -112,7 +112,7 @@ document.getElementById('pr').style.width=Math.round(pub/Math.max(P.length,1)*10
 const main=document.getElementById('main');
 function card(d){const w=!out(d);
  return `<button class="pc" data-n="${d.n}"><div class="im"><img loading="lazy" src="${esc(d.sl[0])}" alt=""><span class="bd">${esc(dl(d))}${d.s?' · '+esc(d.s):''}</span><span class="st ${w?'wait':''}">${w?'Ждёт своего дня':'Вышел'}${d.mo||d.scr?' · 🎬':''}${(d.st||[]).length?' · 📱'+d.st.length:''}</span></div><div class="tx">${esc(title(d))}</div></button>`}
-function plan(){main.innerHTML=`<div class="row">${P.map(card).join('')}</div>`}
+function plan(){const up=P.filter(d=>!out(d)),dn=P.filter(out).reverse();main.innerHTML=(up.length?`<h2 style="margin:22px 0 12px;font-size:18px">Запланированы (${up.length})</h2><div class="row">${up.map(card).join('')}</div>`:'')+(dn.length?`<h2 style="margin:22px 0 12px;font-size:18px">Уже вышли (${dn.length})</h2><div class="row">${dn.map(card).join('')}</div>`:'')}
 function grid(){main.innerHTML=`<div class="grid">${P.slice().reverse().map(d=>`<button data-n="${d.n}" aria-label="${esc(title(d))}"><img loading="lazy" src="${esc(d.sl[0])}" alt=""><span>${esc(dl(d))}</span></button>`).join('')}</div>`}
 function how(){main.innerHTML=`<div class="how"><h2>Как опубликовать пост за 2 минуты</h2><ol>
 <li>Откройте пост дня и сохраните все слайды: нажмите на слайд и подержите.</li>
