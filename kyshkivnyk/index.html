@@ -254,7 +254,7 @@ footer.foot{margin-bottom:110px}
         <li><span><b class="navy">Спокій за здоров'я:</b> <i>чіткий алгоритм дій, який залишиться з вами назавжди</i></span></li>
       </ul>
     </div>
-    <p style="margin-top:22px"><b>‼️ Встигніть зареєструватися й забронювати місце:</b> <i>спеціальна ціна діє тільки до 22.11</i></p>
+    <p style="margin-top:22px" data-sale><b>‼️ Встигніть приєднатися:</b> <i>524 грн замість 1748 діє тільки до 7 січня</i></p>
     <p style="margin-top:8px"><b>Кількість місць обмежена ❗</b></p>
   </section>
 
@@ -274,14 +274,15 @@ footer.foot{margin-bottom:110px}
 
   <section class="s-price card price" id="vartist">
     <div class="box facts" aria-label="Коротко про інтенсив">
-      <div><span>Старт</span><strong>24.11</strong></div>
+      <div><span>Група</span><strong>січень</strong></div>
       <div><span>Тривалість</span><strong>2 тижні</strong></div>
       <div><span>Формат</span><strong>телеграм-канал та чат підтримки</strong></div>
     </div>
     <div style="margin:34px 0"><span class="ribbon">Вартість</span></div>
     <div class="box redb">
-      <div class="sum">1444</div>
-      <div class="until">до 22.11</div>
+      <div data-sale style="font-size:26px;font-weight:700;opacity:.65"><s>1748 грн</s></div>
+      <div class="sum" data-price>524</div>
+      <div class="until" data-sale>знижка 70% до 7 січня</div>
       <a class="btn buy" href="#vartist">Долучитися до інтенсиву</a>
       <p style="margin:14px 0 0"><a class="btn2" href="https://t.me/health_shvets" target="_blank" rel="noopener">Написати авторці</a></p>
     </div>
@@ -294,17 +295,17 @@ footer.foot{margin-bottom:110px}
 
 
 <div class="sticky" id="sticky" aria-live="polite"><div class="in">
-  <span class="lb" id="tmlabel">Встигніть забронювати місце</span>
+  <span class="lb" id="tmlabel">524 грн замість 1748 до 7 січня</span>
   <div class="t" id="tmval"></div>
   <a class="btn buy" href="#vartist">Долучитися</a>
 </div></div>
 <script>
 (function(){
-  var end=new Date("2026-11-22T23:59:59+02:00").getTime();
+  var end=new Date("2027-01-07T23:59:59+02:00").getTime();
   var t=document.getElementById("tmval"), l=document.getElementById("tmlabel"), st=document.getElementById("sticky");
   function p(n){return (n<10?"0":"")+n}
   function tick(){var s=Math.floor((end-Date.now())/1000);
-    if(s<=0){l.textContent="Старт 24.11";t.innerHTML="";return}
+    if(s<=0){l.textContent="Запис у групу на січень";t.innerHTML="";return}
     t.innerHTML="<span>"+Math.floor(s/86400)+"<small>ДН</small></span><span>"+p(Math.floor(s%86400/3600))+"<small>ГОД</small></span><span>"+p(Math.floor(s%3600/60))+"<small>ХВ</small></span><span>"+p(s%60)+"<small>СЕК</small></span>"}
   tick();setInterval(tick,1000);
   function onScroll(){st.classList.toggle("show",window.scrollY>380)}
@@ -317,5 +318,7 @@ var PAY_URL = "https://t.me/valentina_shvets_bot?start=site";
 if (PAY_URL) { document.querySelectorAll(".buy").forEach(function (a) { a.href = PAY_URL; a.target = "_blank"; a.rel = "noopener"; }); }
 </script>
 
+<script>/* 1.01.2027: ціна 524 до 7.01 включно, далі сама 1748 */
+(function(){if(Date.now()>new Date("2027-01-07T23:59:59+02:00").getTime()){document.querySelectorAll("[data-sale]").forEach(function(e){e.style.display="none"});document.querySelectorAll("[data-price]").forEach(function(e){e.textContent="1748"})}})();</script>
 </body>
 </html>
